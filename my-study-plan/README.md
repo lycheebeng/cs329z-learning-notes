@@ -4,6 +4,8 @@ This is a personal study plan built on this wiki. It is not part of the course a
 
 **Time budget:** 6–8 hours a week. If you have less time, do only the **Must read** column and the quiz.
 
+**Repository map:** [Mermaid diagrams](repo-map.md)
+
 **Quizzes:** [Month 1](quizzes/month-1-foundations.md) · [Month 2](quizzes/month-2-building-agents.md) · [Month 3](quizzes/month-3-data-eval-safety.md) · [Final mock interview](quizzes/final-mock-interview.md)
 
 ---
