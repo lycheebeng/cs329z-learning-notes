@@ -6,6 +6,8 @@ This is a personal study plan built on this wiki. It is not part of the course a
 
 **Repository map:** [Mermaid diagrams](repo-map.md)
 
+**Field notes summary:** [all 66 field notes on one page](field-notes-summary.html) (open the HTML file locally in a browser)
+
 **Quizzes:** [Month 1](quizzes/month-1-foundations.md) · [Month 2](quizzes/month-2-building-agents.md) · [Month 3](quizzes/month-3-data-eval-safety.md) · [Final mock interview](quizzes/final-mock-interview.md)
 
 ---

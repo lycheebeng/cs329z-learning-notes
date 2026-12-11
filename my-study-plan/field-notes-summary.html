@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 329Z Field Notes: A Study Summary</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e3e1da;--accent:#2f5d8a;--chip:#eef2f7;
+--control:#2f5d8a;--verify:#b4532a;--eval:#7a4ea3;--memory:#2e7d5b;--context:#a07a12;--cost:#b03a5b;--safety:#c0392b;--humans:#3f7f9a}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--card:#1f2125;--ink:#e9e9ec;--mute:#9a9aa2;--line:#33353b;--accent:#8db6e0;--chip:#2a2e35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:1.35rem;margin:40px 0 4px;display:flex;align-items:center;gap:10px}
+.lede{color:var(--mute);max-width:820px;margin:0 0 18px}
+.note{border-left:4px solid var(--verify);background:var(--card);padding:12px 16px;border-radius:6px;max-width:860px;font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--mute);font-size:.85rem}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.how b{display:block}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.pat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pat h3{margin:0 0 4px;font-size:1.02rem}.pat p{margin:0 0 10px;color:var(--mute);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--ink)}
+.bar-wrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-top:36px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]{flex:1;min-width:220px}
+.tb{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.tb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tb b{opacity:.7;font-weight:600}
+#shown{color:var(--mute);font-size:.85rem;margin-left:auto}
+.tdesc{color:var(--mute);margin:0 0 14px;max-width:860px}
+.count{font-size:.85rem;color:var(--mute);font-weight:400}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.t-control{background:var(--control)}.t-verify{background:var(--verify)}.t-eval{background:var(--eval)}.t-memory{background:var(--memory)}.t-context{background:var(--context)}.t-cost{background:var(--cost)}.t-safety{background:var(--safety)}.t-humans{background:var(--humans)}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-top:4px solid var(--c,var(--accent));scroll-margin-top:90px}
+.card[data-theme=control]{--c:var(--control)}.card[data-theme=verify]{--c:var(--verify)}.card[data-theme=eval]{--c:var(--eval)}.card[data-theme=memory]{--c:var(--memory)}.card[data-theme=context]{--c:var(--context)}.card[data-theme=cost]{--c:var(--cost)}.card[data-theme=safety]{--c:var(--safety)}.card[data-theme=humans]{--c:var(--humans)}
+.card h3{margin:0 0 6px;font-size:1rem;line-height:1.35}
+.card h3 a{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.75rem;align-items:center}
+.who{font-weight:600}
+.src{background:var(--chip);border-radius:4px;padding:1px 6px}
+.lec{border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute)}
+.take{margin:10px 0 6px;font-size:.93rem}
+details summary{cursor:pointer;color:var(--accent);font-size:.85rem}
+dl{margin:8px 0 0;font-size:.88rem}dt{font-weight:600;margin-top:8px}dd{margin:2px 0 0;color:var(--mute)}
+dd ul{margin:2px 0;padding-left:18px}
+.open{font-size:.85rem;margin:10px 0 0}
+.muted{color:var(--mute)}
+.flash{outline:3px solid var(--accent);outline-offset:2px}
+table{border-collapse:collapse;width:100%;max-width:860px;font-size:.9rem}
+td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.barc{width:45%}
+.lb{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%}
+.bar{height:12px;background:var(--accent);border-radius:3px;opacity:.8}
+.n{font-variant-numeric:tabular-nums;color:var(--mute)}
+.hidden{display:none!important}
+footer{margin-top:48px;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>CS 329Z Field Notes: A Study Summary</h1>
+<p class="lede">All 66 field notes in one page, grouped into 8 themes. Each card gives a one-line takeaway; expand it for context, the author's own lesson headlines, limits and evidence. Start with the <a href="#patterns">8 recurring patterns</a>: they are what the notes teach together.</p>
+<div class="note"><b>Read these as experience, not course claims.</b> Field notes are contributors' personal experience, implementation studies and open questions. They are not Stanford's material. Most report one person's system with small samples, and most authors label their lessons as interpretation, not measured results. The takeaways below are my condensed reading of each note's "Lessons and trade-offs" section. Check the full note before quoting a number.</div>
+
+<div class="stats">
+<div class="stat"><b>66</b><span>field notes</span></div>
+<div class="stat"><b>40</b><span>contributors</span></div>
+<div class="stat"><b>8</b><span>themes</span></div>
+<div class="stat"><b>5</b><span>notes with no lecture link</span></div>
+</div>
+<p class="muted" style="font-size:.85rem">Source types (rough grouping of each note's header): Personal experience: 37 · Personal experiment / measured: 24 · Experience + proposals: 3 · Implementation study: 1 · Public case study: 1</p>
+
+<h2>How every field note is built</h2>
+<p class="tdesc">All notes share the same five sections. Reading them in this order is the fastest way through a note.</p>
+<div class="how">
+<div><b>1. Case and context</b>What system, who used it, what went wrong or was decided.</div>
+<div><b>2. Approach and evidence</b>What was built or measured. Watch the sample size.</div>
+<div><b>3. Lessons and trade-offs</b>The part to remember. The cards below condense this.</div>
+<div><b>4. Limits and open questions</b>What the evidence does <i>not</i> show. Good interview material.</div>
+<div><b>5. Course connections</b>Which lecture slide the case applies to or extends.</div>
+</div>
+
+<h2 id="patterns">8 patterns that run through the notes</h2>
+<p class="tdesc">The same few lessons show up again and again in very different systems. If you remember only this section, you can answer most "what went wrong and why" interview questions. Click a chip to jump to that note.</p>
+<div class="pats"><div class="pat"><h3>1. A success signal is not success</h3><p>An empty result, a timeout, a pass flag, a CONFIRMED verdict or an overall PASS can each hide a failure. Ask what the signal actually observed.</p><div class="chips"><a class="chip" href="#silent-failures-in-a-bug-fixing-pipeline" data-jump="silent-failures-in-a-bug-fixing-pipeline">When a bug-fixing agent pipeline fails silently: errors that look like…</a><a class="chip" href="#ambiguous-agent-dispatch-timeout" data-jump="ambiguous-agent-dispatch-timeout">Two agent sessions for one task: reconstructing an ambiguous dispatch …</a><a class="chip" href="#eval-harness-false-greens" data-jump="eval-harness-false-greens">False greens in an eval harness: four ways tests misreport an AI agent…</a><a class="chip" href="#missing-judge-verdict" data-jump="missing-judge-verdict">The judge never assessed one item, but the ticket passed</a><a class="chip" href="#verifier-agent-rejections-and-misses" data-jump="verifier-agent-rejections-and-misses">What a separate verifier agent rejected, and what it missed, in 368 ch…</a><a class="chip" href="#agent-owns-one-step-parser-pipeline" data-jump="agent-owns-one-step-parser-pipeline">The agent decides how, the code decides what happens next: a coding ag…</a></div></div><div class="pat"><h3>2. &#x27;Unknown&#x27; is a third state</h3><p>A failed critic, &#x27;not found&#x27; or a missing verdict should not collapse into yes or no. Give it its own code and a safe default.</p><div class="chips"><a class="chip" href="#fail-closed-memory-critic" data-jump="fail-closed-memory-critic">When the critic fails: gating memory writes fail-closed</a><a class="chip" href="#eval-harness-false-greens" data-jump="eval-harness-false-greens">False greens in an eval harness: four ways tests misreport an AI agent…</a><a class="chip" href="#agent-pipeline-verification-gates" data-jump="agent-pipeline-verification-gates">Gates that keep coding agents from grading their own work</a><a class="chip" href="#silent-failures-in-a-bug-fixing-pipeline" data-jump="silent-failures-in-a-bug-fixing-pipeline">When a bug-fixing agent pipeline fails silently: errors that look like…</a></div></div><div class="pat"><h3>3. Instruction vs. enforcement</h3><p>A rule in a prompt or skill is advice the model may not load or follow. Hooks, narrower credentials, code paths and queues do not depend on the model&#x27;s cooperation.</p><div class="chips"><a class="chip" href="#hooks-as-guardrails-skills-as-advice" data-jump="hooks-as-guardrails-skills-as-advice">Hooks as guardrails, skills as advice: deciding where a rule lives</a><a class="chip" href="#least-privilege-for-a-coding-agent" data-jump="least-privilege-for-a-coding-agent">Least privilege for a coding agent that runs as me: where instructions…</a><a class="chip" href="#written-rules-broken-again" data-jump="written-rules-broken-again">Written rules, broken again: what a five-month incident ledger can and…</a><a class="chip" href="#fixed-workflow-or-model-decision" data-jump="fixed-workflow-or-model-decision">Fixed workflow or model decision? Moving steps in both directions</a><a class="chip" href="#artifact-handoffs-between-human-roles" data-jump="artifact-handoffs-between-human-roles">What crosses the role boundary when each person brings their own agent…</a><a class="chip" href="#queue-the-risky-step-not-the-run" data-jump="queue-the-risky-step-not-the-run">Queue the risky step, not the run: what a coding agent does with risky…</a></div></div><div class="pat"><h3>4. Known values in code, judgment to the model</h3><p>Deterministic mappings, parameters and checks belong in code. The model interprets evidence. Moving a decision means moving its rule too.</p><div class="chips"><a class="chip" href="#alert-investigation" data-jump="alert-investigation">Alert investigation with a bounded agent</a><a class="chip" href="#pdf-document-extraction" data-jump="pdf-document-extraction">PDF extraction: choosing the next verification step</a><a class="chip" href="#two-stage-intent-routing-and-dynamic-tool-gating" data-jump="two-stage-intent-routing-and-dynamic-tool-gating">Two-stage intent routing and dynamic tool gating in a production trave…</a><a class="chip" href="#html-slide-layout-checks" data-jump="html-slide-layout-checks">Which checks belong in code, and which need a model? A case from HTML …</a><a class="chip" href="#choosing-fixed-workflow-over-plan-first-agent" data-jump="choosing-fixed-workflow-over-plan-first-agent">Choosing a fixed workflow over a plan-first agent in production custom…</a><a class="chip" href="#agent-owns-one-step-parser-pipeline" data-jump="agent-owns-one-step-parser-pipeline">The agent decides how, the code decides what happens next: a coding ag…</a></div></div><div class="pat"><h3>5. Check the measuring instrument</h3><p>Graders, harnesses, cost meters, fixtures and answer keys can be wrong. Validate them before trusting what they report.</p><div class="chips"><a class="chip" href="#model-grader-verification" data-jump="model-grader-verification">Checking a model grader&#x27;s marks</a><a class="chip" href="#eval-harness-false-greens" data-jump="eval-harness-false-greens">False greens in an eval harness: four ways tests misreport an AI agent…</a><a class="chip" href="#agent-built-code-cost-case-study" data-jump="agent-built-code-cost-case-study">What does agent-built code cost? A personal case study of a multi-agen…</a><a class="chip" href="#code-review-rules-planted-defects" data-jump="code-review-rules-planted-defects">Testing code-review rules with planted defects</a><a class="chip" href="#agent-written-answer-keys" data-jump="agent-written-answer-keys">An agent wrote 655 exercises: which answers could its own tests confir…</a><a class="chip" href="#context-read-comparison-validity" data-jump="context-read-comparison-validity">Is it cheaper to read everything at once? An invalid first comparison,…</a></div></div><div class="pat"><h3>6. Pick the unit and show the tail</h3><p>Per token vs. total, mean vs. median, net rate vs. rescued and broken, and which clock: the unit changes the conclusion.</p><div class="chips"><a class="chip" href="#agent-built-code-cost-case-study" data-jump="agent-built-code-cost-case-study">What does agent-built code cost? A personal case study of a multi-agen…</a><a class="chip" href="#model-routing-token-spend" data-jump="model-routing-token-spend">Routing coding-agent work by model: estimated cost and token use</a><a class="chip" href="#sql-cost-guardrail-what-it-blocks" data-jump="sql-cost-guardrail-what-it-blocks">What a cost guardrail blocks when LLM-written SQL is almost always rig…</a><a class="chip" href="#voice-agent-latency-budget" data-jump="voice-agent-latency-budget">A voice agent&#x27;s one-second budget: which clock, and what is left after…</a><a class="chip" href="#retrieval-changes-measured-on-logged-turns" data-jump="retrieval-changes-measured-on-logged-turns">Tuning chatbot retrieval against logged visitor turns: what moved the …</a></div></div><div class="pat"><h3>7. What memory writes limits what it can read</h3><p>Keys, attribution, versions and copies decided at write time determine what later lookups can tell apart, and the nearest copy tends to win.</p><div class="chips"><a class="chip" href="#job-search-dedup-key" data-jump="job-search-dedup-key">What should an agent&#x27;s memory match on? A job-search agent silently dr…</a><a class="chip" href="#nearer-store-wins" data-jump="nearer-store-wins">The nearer store wins: an older memory note was read instead of a fres…</a><a class="chip" href="#correction-copies-and-lexical-search" data-jump="correction-copies-and-lexical-search">I corrected one sentence, but its copies elsewhere stayed: how many co…</a><a class="chip" href="#inferred-attribution-in-durable-memory" data-jump="inferred-attribution-in-durable-memory">Approving a memory correction did not verify the claim</a><a class="chip" href="#assistant-advice-user-commitment" data-jump="assistant-advice-user-commitment">The advice was grounded. The commitment was not.</a><a class="chip" href="#shared-compiled-wiki-citation-recheck" data-jump="shared-compiled-wiki-citation-recheck">One compiled wiki shared by several agents: what happens to a page whe…</a></div></div><div class="pat"><h3>8. Humans own intent and approval</h3><p>Agree on the problem first, steer before delivery, and let each layer approve only as itself.</p><div class="chips"><a class="chip" href="#first-principles-document-against-drift" data-jump="first-principles-document-against-drift">Agree on the problem before the agent builds: a first-principles docum…</a><a class="chip" href="#human-steering-during-agent-execution" data-jump="human-steering-during-agent-execution">Human steering before delivery: catching intent drift</a><a class="chip" href="#approval-ownership-in-agent-hierarchies" data-jump="approval-ownership-in-agent-hierarchies">Each layer signs only as itself: deciding who owns which approval in a…</a><a class="chip" href="#principle-driven-change" data-jump="principle-driven-change">Working with an Agent: Define Principles Before Design and Verificatio…</a><a class="chip" href="#inferred-attribution-in-durable-memory" data-jump="inferred-attribution-in-durable-memory">Approving a memory correction did not verify the claim</a></div></div></div>
+
+<div class="bar-wrap">
+<div class="filters">
+<input type="search" id="q" placeholder="Search titles, takeaways, contributors… (e.g. judge, RRF, approval)">
+<select id="lec"><option value="">Any lecture</option><option value="1">Lecture 1: Introduction to agentic systems</option><option value="2">Lecture 2: LLMs for Builders</option><option value="3">Lecture 3: RAG + Agents</option><option value="4">Lecture 4: Tool Use</option><option value="5">Lecture 5: Frameworks and Orchestration</option><option value="6">Lecture 6: Agent Design Patterns and Scaffolds</option><option value="7">Lecture 7: Agent Memory Architectures</option><option value="8">Lecture 8: Multi-Agent Systems</option><option value="9">Lecture 9: Optimization</option><option value="10">Lecture 10: Evaluating Agents with Terminal-Bench and Harbor</option><option value="11">Lecture 11: What Data Do Agents Need?</option><option value="12">Lecture 12: Data Selection &amp; Quality</option><option value="13">Lecture 13: Evaluation Fundamentals &amp; Benchmark Design</option><option value="15">Lecture 15: LLM-as-Judge &amp; Evaluation Infrastructure</option><option value="17">Lecture 17: Safety and Risks</option><option value="18">Lecture 18: Coding &amp; Software Agents</option><option value="19">Lecture 19: Proactive Agents</option></select>
+<span id="shown"></span>
+</div>
+<div class="filters" style="margin-top:8px"><button class="tb on" data-t="all">All <b>66</b></button><button class="tb" data-t="control">Where control lives <b>10</b></button><button class="tb" data-t="verify">Verification gates and silent failures <b>11</b></button><button class="tb" data-t="eval">Evaluating agents, graders and test sets <b>9</b></button><button class="tb" data-t="memory">Memory, rules and knowledge stores <b>11</b></button><button class="tb" data-t="context">Retrieval and context engineering <b>8</b></button><button class="tb" data-t="cost">Cost and latency <b>5</b></button><button class="tb" data-t="safety">Permissions, guardrails and approval <b>6</b></button><button class="tb" data-t="humans">Humans steering agents and team handoffs <b>6</b></button></div>
+</div>
+
+<section class="theme" data-t="control"><h2><span class="dot t-control"></span>Where control lives: workflow vs. agent <span class="count">10 notes</span></h2><p class="tdesc">Which steps are fixed code and which the model decides. A recurring answer: keep known mappings, values and repeatable checks in code, and give the model interpretation and judgment.</p><div class="grid"><article class="card" id="alert-investigation" data-theme="control" data-lec=",1,2,3,4,5," data-text="alert investigation with a bounded agent runbooks, fixed query values, human approval, and evaluation plans. code maps the alert to a whole skill file and passes known values forward; the model interprets evidence; a verifier and a human approve before any system change. @bohr109 what i learned as skills grew, it became harder for the model to apply every detail consistently. loading the whole matched skill avoids a chunk boundary dropping a nearby condition or instruction. my current rule of thumb is to keep known mappings and repeatable steps in code, then use the model to interpret evidence and explain a possible response.">
+<header><h3><a href="../field-notes/alert-investigation.md">Alert investigation with a bounded agent</a></h3>
+<div class="meta"><span class="who">@bohr109</span><span class="src">Experience + proposals</span><span class="lec">L1</span> <span class="lec">L2</span> <span class="lec">L3</span> <span class="lec">L4</span> <span class="lec">L5</span></div></header>
+<p class="take">Code maps the alert to a whole skill file and passes known values forward; the model interprets evidence; a verifier and a human approve before any system change.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>runbooks, fixed query values, human approval, and evaluation plans.</dd>
+<dt>Context</dt><dd>I built a back office system that investigates operational alerts, orchestrated with LangGraph.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>As skills grew, it became harder for the model to apply every detail consistently.</li><li>Loading the whole matched skill avoids a chunk boundary dropping a nearby condition or instruction.</li><li>My current rule of thumb is to keep known mappings and repeatable steps in code, then use the model to interpret evidence and explain a possible response.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Today, people review the system&#x27;s reasoning and tool-call traces when an investigation seems wrong.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s account of a deployed internal workflow and human review.</dd>
+</dl>
+<p class="open"><a href="../field-notes/alert-investigation.md">Open the full note →</a> <span class="muted">(~4 min read)</span></p>
+</details></article><article class="card" id="pdf-document-extraction" data-theme="control" data-lec=",1," data-text="pdf extraction: choosing the next verification step deciding what to check when ocr, abbreviations, events, or images are uncertain. an llm field extractor can sit inside a workflow fixed in code. keep known mappings and repeatable checks in code, and use model judgment where evidence decides the next check. allenli0110 what i learned an llm extracting fields can be part of a workflow whose steps are fixed in code. my takeaway is to keep known mappings and repeatable checks in code, and use model judgment where interpreting evidence determines the next useful check.">
+<header><h3><a href="../field-notes/pdf-document-extraction.md">PDF extraction: choosing the next verification step</a></h3>
+<div class="meta"><span class="who">AllenLi0110</span><span class="src">Personal experience</span><span class="lec">L1</span></div></header>
+<p class="take">An LLM field extractor can sit inside a workflow fixed in code. Keep known mappings and repeatable checks in code, and use model judgment where evidence decides the next check.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>deciding what to check when OCR, abbreviations, events, or images are uncertain.</dd>
+<dt>Context</dt><dd>This note draws on my experience building a PDF extraction and archiving workflow with OCR and an LLM.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>An LLM extracting fields can be part of a workflow whose steps are fixed in code.</li><li>My takeaway is to keep known mappings and repeatable checks in code, and use model judgment where interpreting evidence determines the next useful check.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The report is fictional and the diagram illustrates a design.</dd>
+<dt>Evidence basis</dt><dd>Experience building an extraction workflow, explained through a fictional report and a simplified design.</dd>
+</dl>
+<p class="open"><a href="../field-notes/pdf-document-extraction.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article><article class="card" id="auditor-event-extraction" data-theme="control" data-lec=",1," data-text="auditor: reconstructing file-activity records from inconsistent events finding fields in inconsistent upstream events and evaluating the result. the real design question is who decides where to look inside inconsistent events. validation mostly covers shape, not whether the fields identify the right activity. @chrwu what i learned the design question closest to the course material is who decides where to look. what i have not solved is validating the result.">
+<header><h3><a href="../field-notes/auditor-event-extraction.md">Auditor: reconstructing file-activity records from inconsistent events</a></h3>
+<div class="meta"><span class="who">@chrwu</span><span class="src">Experience + proposals</span><span class="lec">L1</span></div></header>
+<p class="take">The real design question is who decides where to look inside inconsistent events. Validation mostly covers shape, not whether the fields identify the right activity.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>finding fields in inconsistent upstream events and evaluating the result.</dd>
+<dt>Context</dt><dd>I built Auditor, an LLM-based agent that turns upstream events into a clean record of a user&#x27;s file operations: who did what, to which file, and where.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The design question closest to the course material is who decides where to look.</li><li>What I have not solved is validating the result.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Evaluation today is informal.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s account of building Auditor and reviewing extractions informally.</dd>
+</dl>
+<p class="open"><a href="../field-notes/auditor-event-extraction.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article><article class="card" id="choosing-fixed-workflow-over-plan-first-agent" data-theme="control" data-lec=",6," data-text="choosing a fixed workflow over a plan-first agent in production customer service a production travel customer-service system compared a react baseline with a code-defined workflow on the same internal regression suite; why a dependency-aware planner was considered but not built, which decisions remained model-owned, and why the latency change cannot be attributed to orchestration alone. moving stable control flow from a react loop into the harness roughly halved p50/p95 latency, but prompts and context changed at the same time, and reduced agency has costs. @kurt28 move stable control flow to the harness plan-first was not the necessary next step focused context mattered alongside orchestration reduced agency has costs">
+<header><h3><a href="../field-notes/choosing-fixed-workflow-over-plan-first-agent.md">Choosing a fixed workflow over a plan-first agent in production customer service</a></h3>
+<div class="meta"><span class="who">@kurt28</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span></div></header>
+<p class="take">Moving stable control flow from a ReAct loop into the harness roughly halved p50/p95 latency, but prompts and context changed at the same time, and reduced agency has costs.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a production travel customer-service system compared a ReAct baseline with a code-defined workflow on the same internal regression suite; why a dependency-aware planner was considered but not built, which decisions remained model-owned, and why the latency change cannot be attributed to orchestration alone.</dd>
+<dt>Context</dt><dd>This case comes from a production travel customer-service system that classifies customer questions, dispatches them to specialized workers, gathers information from customer-service tools, and composes a final response.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Move stable control flow to the harness</li><li>Plan-first was not the necessary next step</li><li>Focused context mattered alongside orchestration</li><li>Reduced agency has costs</li></ul></dd>
+<dt>Limits / open question</dt><dd>The implementation, regression dataset, production conversations, and raw evaluation results are private.</dd>
+<dt>Evidence basis</dt><dd>The contributor designed and evaluated a private production travel customer-service system.</dd>
+</dl>
+<p class="open"><a href="../field-notes/choosing-fixed-workflow-over-plan-first-agent.md">Open the full note →</a> <span class="muted">(~9 min read)</span></p>
+</details></article><article class="card" id="fixed-workflow-or-model-decision" data-theme="control" data-lec=",6,9," data-text="fixed workflow or model decision? moving steps in both directions which steps of an agent product should be fixed code and which the model should decide, with a table of its steps before and after a move from a fixed-order workflow to a model-and-tools loop, evidence from a coding-agent setup, and a later experiment that cannot say whether fewer checks, raised limits or a larger model made the difference. steps moved both ways. a list could not cover open-ended input; a reminder is not control; checks sized for a small model became the main place work stopped. @nwygit a list could not cover open-ended input. a reminder is not control. a move to the model can take a checkable step with it. checks sized for one model can become the main place where work stops. we built around a small model before we measured a larger one.">
+<header><h3><a href="../field-notes/fixed-workflow-or-model-decision.md">Fixed workflow or model decision? Moving steps in both directions</a></h3>
+<div class="meta"><span class="who">@nwyGit</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span> <span class="lec">L9</span></div></header>
+<p class="take">Steps moved both ways. A list could not cover open-ended input; a reminder is not control; checks sized for a small model became the main place work stopped.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>which steps of an agent product should be fixed code and which the model should decide, with a table of its steps before and after a move from a fixed-order workflow to a model-and-tools loop, evidence from a coding-agent setup, and a later experiment that cannot say whether fewer checks, raised limits or a larger model made the difference.</dd>
+<dt>Context</dt><dd>Lecture 6 asks &quot;Where does the control flow lie?&quot; The concept page ends with an exercise: &quot;What would happen if you moved one decision across that boundary?&quot; In a real product, I have to answer this one step at a time.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A list could not cover open-ended input.</li><li>A reminder is not control.</li><li>A move to the model can take a checkable step with it.</li><li>Checks sized for one model can become the main place where work stops.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The product is still in development.</dd>
+<dt>Evidence basis</dt><dd>This note draws on two sources: an agent product from a project that I currently work on, and my own coding-agent setup with its change log.</dd>
+</dl>
+<p class="open"><a href="../field-notes/fixed-workflow-or-model-decision.md">Open the full note →</a> <span class="muted">(~14 min read)</span></p>
+</details></article><article class="card" id="agent-owns-one-step-parser-pipeline" data-theme="control" data-lec=",1,5,6,17," data-text="the agent decides how, the code decides what happens next: a coding agent in a parser-maintenance pipeline which decisions moved from the agent into code or to a person, and what swapping the agent harness and model exposed in the surrounding pipeline. autonomy grew inside the step and shrank at its edges. when a decision moves, its rule must move too, and the executor&#x27;s own success signal is not success. @ronchen0927 autonomy grew inside the step and shrank at its edges. when a decision is moved, the rule has to move with it. swapping the agent harness and model also tests the surrounding pipeline. the executor&#x27;s own success signal is not success. a check is only as good as the environment it runs in.">
+<header><h3><a href="../field-notes/agent-owns-one-step-parser-pipeline.md">The agent decides how, the code decides what happens next: a coding agent in a parser-maintenance pipeline</a></h3>
+<div class="meta"><span class="who">@ronchen0927</span><span class="src">Personal experience</span><span class="lec">L1</span> <span class="lec">L5</span> <span class="lec">L6</span> <span class="lec">L17</span></div></header>
+<p class="take">Autonomy grew inside the step and shrank at its edges. When a decision moves, its rule must move too, and the executor&#x27;s own success signal is not success.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>which decisions moved from the agent into code or to a person, and what swapping the agent harness and model exposed in the surrounding pipeline.</dd>
+<dt>Context</dt><dd>The company turns articles into short videos.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Autonomy grew inside the step and shrank at its edges.</li><li>When a decision is moved, the rule has to move with it.</li><li>Swapping the agent harness and model also tests the surrounding pipeline.</li><li>The executor&#x27;s own success signal is not success.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one pipeline maintained mostly by one person, read by that person.</dd>
+<dt>Evidence basis</dt><dd>The pipeline&#x27;s code, prompts, workflow files, pull requests, and issue tracker in a private company repository, read between March and December 2026; counts were taken on December 6, 2026.</dd>
+</dl>
+<p class="open"><a href="../field-notes/agent-owns-one-step-parser-pipeline.md">Open the full note →</a> <span class="muted">(~17 min read)</span></p>
+</details></article><article class="card" id="two-stage-intent-routing-and-dynamic-tool-gating" data-theme="control" data-lec=",2,4," data-text="two-stage intent routing and dynamic tool gating in a production travel agent regex rules, then a 31b classifier with a one-second timeout when they miss, choose which tool schemas the flagship model sees each turn; latency and token savings, maintenance costs, and why the measurements are not a matched a/b trial. regex first, then a ~350 ms 31b classifier, gates which tools load. costs: regex upkeep, two serial calls on stage-2 hits, and composite intents. @tyrantpiper what the gates cost me two llm calls on stage 2 hits composite intent fragmentation">
+<header><h3><a href="../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md">Two-stage intent routing and dynamic tool gating in a production travel agent</a></h3>
+<div class="meta"><span class="who">@tyrantpiper</span><span class="src">Personal experience</span><span class="lec">L2</span> <span class="lec">L4</span></div></header>
+<p class="take">Regex first, then a ~350 ms 31B classifier, gates which tools load. Costs: regex upkeep, two serial calls on Stage-2 hits, and composite intents.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>regex rules, then a 31B classifier with a one-second timeout when they miss, choose which tool schemas the flagship model sees each turn; latency and token savings, maintenance costs, and why the measurements are not a matched A/B trial.</dd>
+<dt>Context</dt><dd>I built and operate the AI travel harness for Tabiji, an open-source, offline-first Progressive Web App designed for multi-day travel.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Two LLM calls on Stage 2 hits</li><li>Composite intent fragmentation</li></ul></dd>
+<dt>Limits / open question</dt><dd>1.</dd>
+<dt>Evidence basis</dt><dd>Pinned code, a synthetic pre-release benchmark, and September-October 2026 production telemetry reported by the contributor.</dd>
+</dl>
+<p class="open"><a href="../field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md">Open the full note →</a> <span class="muted">(~11 min read)</span></p>
+</details></article><article class="card" id="cheap-model-first-escalation" data-theme="control" data-lec=",," data-text="cheap model first, stronger model when the check fails: choosing a receipt-translation design with paired real-api runs a parallel design that kept almost no translations, a number-protection idea that did not beat plain text, and a small-model-first escalation under a shared time budget, with pass rate, cost, and the limits of 112 runs over 8 recognized-text inputs. a mechanical check gives a cheap-first design a clear rejection rule; escalation has a budget and a worst case. paired real-api runs (112 runs, about us$0.75) made the choice cheap to measure. @francescatai a mechanical check gives the cheap-first design a structural rejection criterion. measuring the choice was cheap. escalation has a budget and a worst case.">
+<header><h3><a href="../field-notes/cheap-model-first-escalation.md">Cheap model first, stronger model when the check fails: choosing a receipt-translation design with paired real-API runs</a></h3>
+<div class="meta"><span class="who">@Francescatai</span><span class="src">Personal experiment / measured</span><span class="muted">none linked</span></div></header>
+<p class="take">A mechanical check gives a cheap-first design a clear rejection rule; escalation has a budget and a worst case. Paired real-API runs (112 runs, about US$0.75) made the choice cheap to measure.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a parallel design that kept almost no translations, a number-protection idea that did not beat plain text, and a small-model-first escalation under a shared time budget, with pass rate, cost, and the limits of 112 runs over 8 recognized-text inputs.</dd>
+<dt>Context</dt><dd>The app scans a photo of a receipt with a small vision model.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A mechanical check gives the cheap-first design a structural rejection criterion.</li><li>Measuring the choice was cheap.</li><li>Escalation has a budget and a worst case.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The estimates rest on 4 long receipt images recognized twice each (8 recognized-text inputs), 40 plain small-model runs, and 16 plain mid-size runs.</dd>
+<dt>Evidence basis</dt><dd>The ticket thread (a problem statement and three successive design proposals, the last two with measurements), the pull request description, and the session log of the work, 2026-11-08 to 2026-11-11.</dd>
+</dl>
+<p class="open"><a href="../field-notes/cheap-model-first-escalation.md">Open the full note →</a> <span class="muted">(~13 min read)</span></p>
+</details></article><article class="card" id="gemini-langgraph-research-agent" data-theme="control" data-lec=",5," data-text="gemini langgraph quickstart: tracing a research loop evidence judgments, routing, and stopping in a research loop. an implementation study: test routing with fixed search and reflection outputs, separately from live answer quality. probe edge cases such as &#x27;insufficient&#x27; with no follow-up queries. @bohr109 how to evaluate a change for controlled routing tests, provide known search summaries and reflection outputs, then record the chosen edge. record the initial queries, each search summary and source, reflection fields, loop count, chosen edge, and final citations for each case.">
+<header><h3><a href="../field-notes/gemini-langgraph-research-agent.md">Gemini LangGraph quickstart: tracing a research loop</a></h3>
+<div class="meta"><span class="who">@bohr109</span><span class="src">Personal experience</span><span class="lec">L5</span></div></header>
+<p class="take">An implementation study: test routing with fixed search and reflection outputs, separately from live answer quality. Probe edge cases such as &#x27;insufficient&#x27; with no follow-up queries.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>evidence judgments, routing, and stopping in a research loop.</dd>
+<dt>Context</dt><dd>In an iterative research agent, who decides whether to search again, and what prevents that loop from running indefinitely?</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>For controlled routing tests, provide known search summaries and reflection outputs, then record the chosen edge.</li><li>Record the initial queries, each search summary and source, reflection fields, loop count, chosen edge, and final citations for each case.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This traces the pinned backend source.</dd>
+<dt>Evidence basis</dt><dd>Inspection of the pinned backend source.</dd>
+</dl>
+<p class="open"><a href="../field-notes/gemini-langgraph-research-agent.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="html-slide-layout-checks" data-theme="control" data-lec=",6,15," data-text="which checks belong in code, and which need a model? a case from html slides one slide&#x27;s acceptance requirements split between a layout check in code and a model reviewing the rendered slide: out-of-bounds as a pass-or-fail rule, overlap as evidence for visual review, and when the layout check is not worth keeping. for repeated checks against a stable spec, put the layout check in code. keep a model reviewer for judgment the code cannot express. @cablate exercise a model with browser measurement tools can inspect element coordinates and assess a rendered slide in the same review. for repeated verification against a stable specification, i prefer to implement the layout check in code. the choice depends on the evidence available, the nature of the requirement, and how often verification must be repeated.">
+<header><h3><a href="../field-notes/html-slide-layout-checks.md">Which checks belong in code, and which need a model? A case from HTML slides</a></h3>
+<div class="meta"><span class="who">@cablate</span><span class="src">Personal experience</span><span class="lec">L6</span> <span class="lec">L15</span></div></header>
+<p class="take">For repeated checks against a stable spec, put the layout check in code. Keep a model reviewer for judgment the code cannot express.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>one slide&#x27;s acceptance requirements split between a layout check in code and a model reviewing the rendered slide: out-of-bounds as a pass-or-fail rule, overlap as evidence for visual review, and when the layout check is not worth keeping.</dd>
+<dt>Context</dt><dd>I helped build a presentation system that allows HTML content alongside text, images, and interactive elements on each slide.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A model with browser measurement tools can inspect element coordinates and assess a rendered slide in the same review.</li><li>For repeated verification against a stable specification, I prefer to implement the layout check in code.</li><li>The choice depends on the evidence available, the nature of the requirement, and how often verification must be repeated.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The layout check depends on access to element positions and dimensions.</dd>
+<dt>Evidence basis</dt><dd>Adding a layout check to a presentation system I helped build, and carrying the same split into UI verification work afterward.</dd>
+</dl>
+<p class="open"><a href="../field-notes/html-slide-layout-checks.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="verify"><h2><span class="dot t-verify"></span>Verification gates and silent failures <span class="count">11 notes</span></h2><p class="tdesc">How pipelines check agent work against outside evidence, and how a &#x27;success&#x27; signal (an empty result, a timeout, a CONFIRMED) can hide failure.</p><div class="grid"><article class="card" id="bug-fixing-agent" data-theme="verify" data-lec=",1,5," data-text="bug-fixing agent: verifying each stage against external evidence tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification. misclassification, false &#x27;cannot reproduce&#x27;, and overconfident &#x27;fixed&#x27; were each caught by external checks (deployment tests), not by better prompts. trust external evidence. @garynlfd what i learned false negative on reproduction.">
+<header><h3><a href="../field-notes/bug-fixing-agent.md">Bug-fixing agent: verifying each stage against external evidence</a></h3>
+<div class="meta"><span class="who">@garynlfd</span><span class="src">Experience + proposals</span><span class="lec">L1</span> <span class="lec">L5</span></div></header>
+<p class="take">Misclassification, false &#x27;cannot reproduce&#x27;, and overconfident &#x27;fixed&#x27; were each caught by external checks (deployment tests), not by better prompts. Trust external evidence.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>tiered confidence with real-time deployment checks, skill files as bounded instructions, and three failure patterns caught by harness-level verification.</dd>
+<dt>Context</dt><dd>I built a bug-fixing agent that runs daily, checks an internal bug system for newly assigned bugs, and attempts to resolve them automatically.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>False negative on reproduction.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The agent currently handles bugs on the main development branch.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s internal workflow, reported failure cases, and a three-month observation of 164 eligible bugs.</dd>
+</dl>
+<p class="open"><a href="../field-notes/bug-fixing-agent.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="silent-failures-in-a-bug-fixing-pipeline" data-theme="verify" data-lec=",4,5," data-text="when a bug-fixing agent pipeline fails silently: errors that look like normal operation a coding agent kept receiving an empty context because a log lookup returned success with nothing in it; how an alert on the step&#x27;s outcome exposed it, three wrong guesses that all explained the empty result, and a query path that reports errors. a log lookup returned success with nothing in it (really a permission error). the agent cannot tell which kind of empty it received, so make &#x27;empty&#x27; and &#x27;failed&#x27; distinct. @gotraveltoworld the agent cannot tell which kind of empty it received other checks had the same shape what i do now the trade-off">
+<header><h3><a href="../field-notes/silent-failures-in-a-bug-fixing-pipeline.md">When a bug-fixing agent pipeline fails silently: errors that look like normal operation</a></h3>
+<div class="meta"><span class="who">@gotraveltoworld</span><span class="src">Personal experience</span><span class="lec">L4</span> <span class="lec">L5</span></div></header>
+<p class="take">A log lookup returned success with nothing in it (really a permission error). The agent cannot tell which kind of empty it received, so make &#x27;empty&#x27; and &#x27;failed&#x27; distinct.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a coding agent kept receiving an empty context because a log lookup returned success with nothing in it; how an alert on the step&#x27;s outcome exposed it, three wrong guesses that all explained the empty result, and a query path that reports errors.</dd>
+<dt>Context</dt><dd>I maintain a pipeline that turns production errors into draft fixes.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The agent cannot tell which kind of empty it received</li><li>Other checks had the same shape</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one pipeline and one repair.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s own production pipeline: its structured event logs, an alert added on one step&#x27;s outcome, the diagnostic queries run during the repair, and one lookup repeated under the production service account through two query paths.</dd>
+</dl>
+<p class="open"><a href="../field-notes/silent-failures-in-a-bug-fixing-pipeline.md">Open the full note →</a> <span class="muted">(~7 min read)</span></p>
+</details></article><article class="card" id="agent-pipeline-verification-gates" data-theme="verify" data-lec=",2," data-text="gates that keep coding agents from grading their own work write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a pm/sa/pg/qa pipeline. write whitelists, red/mutation gates, three-state reports and a re-verifying orchestrator stop agents grading their own work. the cost is more judgment calls returned to the person. @lu791019 what the gates cost me numbers i did not measure">
+<header><h3><a href="../field-notes/agent-pipeline-verification-gates.md">Gates that keep coding agents from grading their own work</a></h3>
+<div class="meta"><span class="who">@lu791019</span><span class="src">Personal experiment / measured</span><span class="lec">L2</span></div></header>
+<p class="take">Write whitelists, red/mutation gates, three-state reports and a re-verifying orchestrator stop agents grading their own work. The cost is more judgment calls returned to the person.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>write whitelists, red and mutation gates, three-state reports, and a re-verifying orchestrator in a PM/SA/PG/QA pipeline.</dd>
+<dt>Context</dt><dd>At work I run a chain of four coding agents, in a fixed order, on internal projects: PM turns a requirement into an event-storming document and business-language Gherkin, SA scans the real codebase and rewrites the Gherkin in technical terms with a test skeleton, PG implements, and QA writes and runs the tests.</dd>
+
+<dt>Limits / open question</dt><dd>The circuit-breaker threshold of forty tool calls was reverse-engineered from the long tail, not measured.</dd>
+<dt>Evidence basis</dt><dd>Internal agent definitions and skills, translated records from personal projects, and remembered incidents without logs.</dd>
+</dl>
+<p class="open"><a href="../field-notes/agent-pipeline-verification-gates.md">Open the full note →</a> <span class="muted">(~17 min read)</span></p>
+</details></article><article class="card" id="verifier-agent-rejections-and-misses" data-theme="verify" data-lec=",15," data-text="what a separate verifier agent rejected, and what it missed, in 368 checks of my own agents&#x27; work 368 verifier checks of one person&#x27;s agent work: how its rejections ended, how many rounds a fix took, and a confirmed lesson that was still wrong. 368 checks: rejections usually led to fixes (not the same as being right), caught errors were ordinary, and confirmed was not a guarantee. the main session still decides. @waynehacking8 a rejection usually led to a fix, which is not the same as being right the errors it caught were ordinary a confirmed was not a guarantee, even with the evidence in front of it the re-check is part of the cost the main session still decides">
+<header><h3><a href="../field-notes/verifier-agent-rejections-and-misses.md">What a separate verifier agent rejected, and what it missed, in 368 checks of my own agents&#x27; work</a></h3>
+<div class="meta"><span class="who">@waynehacking8</span><span class="src">Personal experiment / measured</span><span class="lec">L15</span></div></header>
+<p class="take">368 checks: rejections usually led to fixes (not the same as being right), caught errors were ordinary, and CONFIRMED was not a guarantee. The main session still decides.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>368 verifier checks of one person&#x27;s agent work: how its rejections ended, how many rounds a fix took, and a confirmed lesson that was still wrong.</dd>
+<dt>Context</dt><dd>I use Claude Code with one main session that plans and integrates, and subagents that do the edits.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A rejection usually led to a fix, which is not the same as being right</li><li>The errors it caught were ordinary</li><li>A CONFIRMED was not a guarantee, even with the evidence in front of it</li><li>The re-check is part of the cost</li></ul></dd>
+<dt>Limits / open question</dt><dd>One person, one setup, mostly documentation.</dd>
+<dt>Evidence basis</dt><dd>368 verifier and 106 plan-verifier subagent calls in 34 of my sessions between 2026-10-13 and 2026-11-17.</dd>
+</dl>
+<p class="open"><a href="../field-notes/verifier-agent-rejections-and-misses.md">Open the full note →</a> <span class="muted">(~10 min read)</span></p>
+</details></article><article class="card" id="plan-reviewer-before-implementation" data-theme="verify" data-lec=",6,15," data-text="what a separate plan reviewer asked me to change before any code existed, in 94 reviews of my own plans 94 plan reviews of one person&#x27;s agent work: the six kinds of blocker a reviewer raised, and how many rounds a plan took. 94 plan reviews: half the blockers were about whether the plan could be checked or carried out. plans rarely passed first time, and ending on revise is not failure. @waynehacking8 half of the blockers were about whether the plan could be checked or carried out the reviews cited files, as the role definition requires a plan seldom passed on the first review a thread that ends on revise is not a failed plan a few blockers held my plans to the process i had installed">
+<header><h3><a href="../field-notes/plan-reviewer-before-implementation.md">What a separate plan reviewer asked me to change before any code existed, in 94 reviews of my own plans</a></h3>
+<div class="meta"><span class="who">@waynehacking8</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span> <span class="lec">L15</span></div></header>
+<p class="take">94 plan reviews: half the blockers were about whether the plan could be checked or carried out. Plans rarely passed first time, and ending on REVISE is not failure.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>94 plan reviews of one person&#x27;s agent work: the six kinds of blocker a reviewer raised, and how many rounds a plan took.</dd>
+<dt>Context</dt><dd>I use Claude Code with one main session that writes a plan and subagents that carry it out.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Half of the blockers were about whether the plan could be checked or carried out</li><li>The reviews cited files, as the role definition requires</li><li>A plan seldom passed on the first review</li><li>A thread that ends on REVISE is not a failed plan</li></ul></dd>
+<dt>Limits / open question</dt><dd>One person, one setup.</dd>
+<dt>Evidence basis</dt><dd>106 plan-verifier subagent calls in 15 of my sessions between 2026-10-13 and 2026-11-16, 94 of them with a readable verdict.</dd>
+</dl>
+<p class="open"><a href="../field-notes/plan-reviewer-before-implementation.md">Open the full note →</a> <span class="muted">(~9 min read)</span></p>
+</details></article><article class="card" id="review-fix-loop-stop-condition" data-theme="verify" data-lec=",6," data-text="when should a review-fix loop stop? from a round cap to one review and one verified fix five months of stop rules in one person&#x27;s agent reviews: a six-round loop that still failed, caps that moved, a rule that blocking findings must fall, one review with one verified fix, and what a verified fix still left behind. a count-based progress rule only stopped the loop through its round cap. each fix is the next round&#x27;s review surface, so the rule moved to one review plus one verified fix. @nwygit applied to the recorded july counts, the count-based part of the progress rule stops the loop only through its round cap the fix is the next round&#x27;s surface cost entered my later stop decisions each stop ended with my decision">
+<header><h3><a href="../field-notes/review-fix-loop-stop-condition.md">When should a review-fix loop stop? From a round cap to one review and one verified fix</a></h3>
+<div class="meta"><span class="who">@nwyGit</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span></div></header>
+<p class="take">A count-based progress rule only stopped the loop through its round cap. Each fix is the next round&#x27;s review surface, so the rule moved to one review plus one verified fix.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>five months of stop rules in one person&#x27;s agent reviews: a six-round loop that still failed, caps that moved, a rule that blocking findings must fall, one review with one verified fix, and what a verified fix still left behind.</dd>
+<dt>Context</dt><dd>Feedback-grounded revision asks every revision loop for a signal, a scope and a stop condition.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Applied to the recorded July counts, the count-based part of the progress rule stops the loop only through its round cap</li><li>The fix is the next round&#x27;s surface</li><li>Cost entered my later stop decisions</li><li>Each stop ended with my decision</li></ul></dd>
+<dt>Limits / open question</dt><dd>One person, one setup, several kinds of work.</dd>
+<dt>Evidence basis</dt><dd>Records from my own coding-agent setup between July and November 2026: the rule notes that my agents wrote each time I changed the stop rule, the round-by-round counts in them, one cost line in a metrics file, a change log from October on, an agent&#x27;s count of 78 blocking findings, and the state…</dd>
+</dl>
+<p class="open"><a href="../field-notes/review-fix-loop-stop-condition.md">Open the full note →</a> <span class="muted">(~18 min read)</span></p>
+</details></article><article class="card" id="agent-video-artifact-validation" data-theme="verify" data-lec=",4,5," data-text="when an agent verified the plan, but the media artifact was wrong source-time mapping and media checks that escaped plan validation. intent, artifact and outcome are three separate checks. a plan, a label or a successful tool call is not a readback of the artifact actually used. @guoyutw the transferable distinction this incident made three different checks visible: 1. the first failure crossed an intent-to-viewer gap.">
+<header><h3><a href="../field-notes/agent-video-artifact-validation.md">When an agent verified the plan, but the media artifact was wrong</a></h3>
+<div class="meta"><span class="who">@guoyutw</span><span class="src">Personal experience</span><span class="lec">L4</span> <span class="lec">L5</span></div></header>
+<p class="take">Intent, artifact and outcome are three separate checks. A plan, a label or a successful tool call is not a readback of the artifact actually used.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>source-time mapping and media checks that escaped plan validation.</dd>
+<dt>Context</dt><dd>I use an AI-assisted workflow to turn a recorded conversation into an edited video.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The first failure crossed an intent-to-viewer gap.</li></ul></dd>
+<dt>Limits / open question</dt><dd>A small reproducible fixture could deliberately add a global offset to an otherwise valid two-track edit.</dd>
+<dt>Evidence basis</dt><dd>A private production incident, saved draft readback, and owner playback.</dd>
+</dl>
+<p class="open"><a href="../field-notes/agent-video-artifact-validation.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="agent-written-answer-keys" data-theme="verify" data-lec=",8,10,12," data-text="an agent wrote 655 exercises: which answers could its own tests confirm? answers computed from a program&#x27;s actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built python tutor. across 655 exercises the tests checked format, not stored answers. computing answers from the program&#x27;s actual run is the design worth keeping. @onedaydayy a pass means different things for different answers the test became the helpers&#x27; definition of done computing answers from the run is the design worth keeping an output check cannot see the change it asks for what i changed, and what is still open">
+<header><h3><a href="../field-notes/agent-written-answer-keys.md">An agent wrote 655 exercises: which answers could its own tests confirm?</a></h3>
+<div class="meta"><span class="who">@onedaydayy</span><span class="src">Personal experiment / measured</span><span class="lec">L8</span> <span class="lec">L10</span> <span class="lec">L12</span></div></header>
+<p class="take">Across 655 exercises the tests checked format, not stored answers. Computing answers from the program&#x27;s actual run is the design worth keeping.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>answers computed from a program&#x27;s actual run versus stored answer keys that tests checked only for format, with a spot-check of an agent-built Python tutor.</dd>
+<dt>Context</dt><dd>PyFlow teaches Python by running a student&#x27;s program in the browser and replaying it step by step.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A pass means different things for different answers</li><li>The test became the helpers&#x27; definition of done</li><li>Computing answers from the run is the design worth keeping</li><li>An output check cannot see the change it asks for</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one project built in one session.</dd>
+<dt>Evidence basis</dt><dd>My own project, PyFlow, an interactive Python tutor that Claude Code built from my written specification on 2026-10-27.</dd>
+</dl>
+<p class="open"><a href="../field-notes/agent-written-answer-keys.md">Open the full note →</a> <span class="muted">(~16 min read)</span></p>
+</details></article><article class="card" id="black-box-contract-tests-as-an-oracle" data-theme="verify" data-lec=",10,12," data-text="black-box contract tests as an oracle when an agent rewrites a service without source code when a service&#x27;s source repository is lost and only compiled container images remain, how to synthesize a controlled container test environment and freeze a black-box contract verifier against the legacy binary before letting a coding agent rewrite the service. with source code lost, compiled binaries beat stale docs as an oracle. deny proxies expose hidden outbound calls; separate observations from guesses. @gotraveltoworld what held compiled binaries beat stale docs as a behavioral oracle. deny proxies and loopback host overrides catch hidden outbound dependencies. masking wrappers protect context when combined with workflow discipline. separating observations from guesses prevents fake certainty.">
+<header><h3><a href="../field-notes/black-box-contract-tests-as-an-oracle.md">Black-box contract tests as an oracle when an agent rewrites a service without source code</a></h3>
+<div class="meta"><span class="who">@gotraveltoworld</span><span class="src">Personal experience</span><span class="lec">L10</span> <span class="lec">L12</span></div></header>
+<p class="take">With source code lost, compiled binaries beat stale docs as an oracle. Deny proxies expose hidden outbound calls; separate observations from guesses.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>when a service&#x27;s source repository is lost and only compiled container images remain, how to synthesize a controlled container test environment and freeze a black-box contract verifier against the legacy binary before letting a coding agent rewrite the service.</dd>
+<dt>Context</dt><dd>I needed to rewrite a legacy backend service whose source repository had been lost.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Compiled binaries beat stale docs as a behavioral oracle.</li><li>Deny proxies and loopback host overrides catch hidden outbound dependencies.</li><li>Masking wrappers protect context when combined with workflow discipline.</li><li>Separating observations from guesses prevents fake certainty.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Single-case personal experience.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s own service rewrite with a coding agent (Claude Code), grounded in the repository&#x27;s inspection wrapper scripts, isolated container test environment, observation notes, contract specification, and recorded test runs against both the legacy container images and the rewritten service.</dd>
+</dl>
+<p class="open"><a href="../field-notes/black-box-contract-tests-as-an-oracle.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="ocr-to-erp-validation-gates" data-theme="verify" data-lec=",2,4,5,6," data-text="ocr without a per-field confidence: which checks block an erp entry and which only leave a log line code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed. without per-field confidence, code-derived consistency checks decide row eligibility. make every program-filled value visible to the approver, not just in a log. @annnnntoney what i would change in this delivery the duplicate lookup and the content checks determined row eligibility, and neither was a confidence estimate. - put every program-filled value in the workbook, not only in the log: one column naming the fields that were substituted, so the person who approves the row sees what the robot is about to type. these are proposals from one delivery, not results.">
+<header><h3><a href="../field-notes/ocr-to-erp-validation-gates.md">OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line</a></h3>
+<div class="meta"><span class="who">@Annnnntoney</span><span class="src">Personal experiment / measured</span><span class="lec">L2</span> <span class="lec">L4</span> <span class="lec">L5</span> <span class="lec">L6</span></div></header>
+<p class="take">Without per-field confidence, code-derived consistency checks decide row eligibility. Make every program-filled value visible to the approver, not just in a log.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>code-derived consistency checks without per-field confidence, block versus substitute versus log decisions, and what 206 batch rows and 19 log files showed.</dd>
+<dt>Context</dt><dd>A manufacturing group receives payments and letters of credit as PDF attachments from banks and customers.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>In this delivery the duplicate lookup and the content checks determined row eligibility, and neither was a confidence estimate.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The policy is asymmetric: a missing order number blocks, a missing bank code passes with a placeholder.</dd>
+<dt>Evidence basis</dt><dd>Batch result workbooks (206 rows across 34 files), 19 execution log files, 124 saved OCR responses, and the client source code, all read on 2026-10-18 from a private delivery repository, plus the service&#x27;s source on its private platform; service-side measurements are quoted from code comments and…</dd>
+</dl>
+<p class="open"><a href="../field-notes/ocr-to-erp-validation-gates.md">Open the full note →</a> <span class="muted">(~19 min read)</span></p>
+</details></article><article class="card" id="ambiguous-agent-dispatch-timeout" data-theme="verify" data-lec=",4,5," data-text="two agent sessions for one task: reconstructing an ambiguous dispatch timeout two overlapping cli-agent sessions, cross-layer timeout evidence, and the limit of inferring retries from incomplete traces. a timeout describes the waiting boundary, not the work. track four states separately: sent, accepted, progressed, result delivered, with a stable operation id. @guoyutw a timeout is an observation about a waiting boundary, not necessarily about the state of work beyond it. four states deserve separate evidence: the request was sent, the executor accepted it, the run progressed or terminated, and any final result reached the intended destination. a practical recovery design would preserve a stable operation identity and an acceptance receipt that can be queried independently of the long-running result.">
+<header><h3><a href="../field-notes/ambiguous-agent-dispatch-timeout.md">Two agent sessions for one task: reconstructing an ambiguous dispatch timeout</a></h3>
+<div class="meta"><span class="who">@guoyutw</span><span class="src">Personal experience</span><span class="lec">L4</span> <span class="lec">L5</span></div></header>
+<p class="take">A timeout describes the waiting boundary, not the work. Track four states separately: sent, accepted, progressed, result delivered, with a stable operation ID.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>two overlapping CLI-agent sessions, cross-layer timeout evidence, and the limit of inferring retries from incomplete traces.</dd>
+<dt>Context</dt><dd>I use ChatGPT to coordinate issue-scoped work performed by a separate CLI coding agent through a local tool bridge.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A timeout is an observation about a waiting boundary, not necessarily about the state of work beyond it.</li><li>Four states deserve separate evidence: the request was sent, the executor accepted it, the run progressed or terminated, and any final result reached the intended destination.</li><li>A practical recovery design would preserve a stable operation identity and an acceptance receipt that can be queried independently of the long-running result.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one historical incident, not a benchmark or measured failure rate.</dd>
+<dt>Evidence basis</dt><dd>A September 2026 ChatGPT conversation export, preserved CLI-agent session/message records, and contemporary tool-bridge tunnel logs, cross-checked in October 2026.</dd>
+</dl>
+<p class="open"><a href="../field-notes/ambiguous-agent-dispatch-timeout.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="eval"><h2><span class="dot t-eval"></span>Evaluating agents, graders and test sets <span class="count">9 notes</span></h2><p class="tdesc">Pass rates, LLM judges and reference answers have failure modes of their own. Check the measuring instrument before trusting the measurement.</p><div class="grid"><article class="card" id="testing-non-deterministic-agents" data-theme="eval" data-lec=",," data-text="testing and observing a non-deterministic agent ci/cd for a production ops agent: graders, llm judges, a pass-rate gate, and the call/trace/outcome/repeatability levels. map tests to call / trace / outcome / repeatability. one green run proves little more than call; outcome (is the final state correct?) was the weakest level. kevin19930919 reading the course comparison, the most useful lesson is that the levels i built most solidly are call and trace, while a single green run guarantees little more than call. the weakest is outcome: i checked whether the answer looks right and whether it contradicts the supplied tool responses, but nobody checks whether the final system state is correct. - offline eval: the call-level toolcorrectnessmetric compares input parameters against the expected (golden) call, but because scoring is partial credit against the 0.5 threshold, it catches the wrong id only when that wrong value pulls…">
+<header><h3><a href="../field-notes/testing-non-deterministic-agents.md">Testing and observing a non-deterministic agent</a></h3>
+<div class="meta"><span class="who">kevin19930919</span><span class="src">Personal experiment / measured</span><span class="muted">none linked</span></div></header>
+<p class="take">Map tests to Call / Trace / Outcome / Repeatability. One green run proves little more than Call; Outcome (is the final state correct?) was the weakest level.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>CI/CD for a production ops agent: graders, LLM judges, a pass-rate gate, and the call/trace/outcome/repeatability levels.</dd>
+<dt>Context</dt><dd>Ordinary software is deterministic: the same input gives the same output, so once a test passes it should keep passing as long as the system&#x27;s behaviour is unchanged, and a green CI run means the system meets expectations and can ship.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Reading the course comparison, the most useful lesson is that the levels I built most solidly are Call and Trace, while a single green run guarantees little more than Call.</li><li>The weakest is Outcome: I checked whether the answer looks right and whether it contradicts the supplied tool responses, but nobody checks whether the final system state is correct.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Multi-turn memory (each test is an isolated single-turn session), tool-call order (should_consider_ordering=False; and order dependence is pushed down to AppInt), latency / tokens (collected for visibility, not used as pass/fail — a slow-but-correct run…</dd>
+<dt>Evidence basis</dt><dd>A production ops agent&#x27;s integration tests, repeated-run gate, and telemetry, described by its builder.</dd>
+</dl>
+<p class="open"><a href="../field-notes/testing-non-deterministic-agents.md">Open the full note →</a> <span class="muted">(~11 min read)</span></p>
+</details></article><article class="card" id="eval-harness-false-greens" data-theme="eval" data-lec=",," data-text="false greens in an eval harness: four ways tests misreport an ai agent rollout why a customer-service agent&#x27;s regression suite passed while launch still surfaced errors: harness-injected signals, wrong verdict sources, a stale llm judge, proxy assertions, expected values set by local knowledge, and voice transcripts that record what was sent rather than heard. the harness injected the signal under test, and verdicts came from the wrong flag. assert on deterministic facts; &#x27;not found&#x27; is a third outcome; never weaken a case to go green. @philipuchen false greens: the harness manufactured the pass the harness injected the signal under test. the verdict came from the wrong source. a green case does not mean correct behavior. the llm judge decays">
+<header><h3><a href="../field-notes/eval-harness-false-greens.md">False greens in an eval harness: four ways tests misreport an AI agent rollout</a></h3>
+<div class="meta"><span class="who">@philipuchen</span><span class="src">Personal experience</span><span class="muted">none linked</span></div></header>
+<p class="take">The harness injected the signal under test, and verdicts came from the wrong flag. Assert on deterministic facts; &#x27;not found&#x27; is a third outcome; never weaken a case to go green.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>why a customer-service agent&#x27;s regression suite passed while launch still surfaced errors: harness-injected signals, wrong verdict sources, a stale LLM judge, proxy assertions, expected values set by local knowledge, and voice transcripts that record what was sent rather than heard.</dd>
+<dt>Context</dt><dd>The setting is a customer-service AI agent with both voice and text channels.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>False greens: the harness manufactured the pass</li><li>The harness injected the signal under test.</li><li>The verdict came from the wrong source.</li><li>A green case does not mean correct behavior.</li></ul></dd>
+<dt>Limits / open question</dt><dd>These are personal observations without a comparison group, and no data can be published.</dd>
+<dt>Evidence basis</dt><dd>My observations from enterprise AI agent rollouts.</dd>
+</dl>
+<p class="open"><a href="../field-notes/eval-harness-false-greens.md">Open the full note →</a> <span class="muted">(~10 min read)</span></p>
+</details></article><article class="card" id="missing-judge-verdict" data-theme="eval" data-lec=",10,15," data-text="the judge never assessed one item, but the ticket passed how can a multi-round qa gate distinguish a missing judge verdict from an item legitimately carried from an earlier round? an overall pass shows what the judge returned, not what it left out. carried-over verdicts must stay traceable, though stricter checks can block valid tickets. @minanyang an overall pass tells us what the judge returned, but not what it left out. carrying an earlier result avoids repeating a settled judgment, but the earlier verdict must remain traceable. the stricter check can also block a ticket that could have passed.">
+<header><h3><a href="../field-notes/missing-judge-verdict.md">The judge never assessed one item, but the ticket passed</a></h3>
+<div class="meta"><span class="who">@minanyang</span><span class="src">Personal experience</span><span class="lec">L10</span> <span class="lec">L15</span></div></header>
+<p class="take">An overall PASS shows what the judge returned, not what it left out. Carried-over verdicts must stay traceable, though stricter checks can block valid tickets.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>How can a multi-round QA gate distinguish a missing judge verdict from an item legitimately carried from an earlier round?</dd>
+<dt>Context</dt><dd>My batch QA workflow has two roles.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>An overall PASS tells us what the judge returned, but not what it left out.</li><li>Carrying an earlier result avoids repeating a settled judgment, but the earlier verdict must remain traceable.</li><li>The stricter check can also block a ticket that could have passed.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The original ticket, two-round conversation, and item-level findings contain private project information, so readers cannot independently audit the incident review.</dd>
+<dt>Evidence basis</dt><dd>A private incident review from November 5, 2026; the decision code before and after the repair; and behavioral tests for missing verdicts, carryover, and retry.</dd>
+</dl>
+<p class="open"><a href="../field-notes/missing-judge-verdict.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="model-grader-verification" data-theme="eval" data-lec=",1,4,5,15," data-text="checking a model grader&#x27;s marks how can a grader award the right total while getting two rubric items wrong? a grader can get the total right with two items wrong. consistent is not correct: check per item, and test the grader the way it runs for real. @ken1438 five lessons getting the same result every time doesn&#x27;t make it right a weak part can drag down a good part look at each item, not just the total test the grader the same way it runs for real">
+<header><h3><a href="../field-notes/model-grader-verification.md">Checking a model grader&#x27;s marks</a></h3>
+<div class="meta"><span class="who">@ken1438</span><span class="src">Personal experience</span><span class="lec">L1</span> <span class="lec">L4</span> <span class="lec">L5</span> <span class="lec">L15</span></div></header>
+<p class="take">A grader can get the total right with two items wrong. Consistent is not correct: check per item, and test the grader the way it runs for real.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>How can a grader award the right total while getting two rubric items wrong?</dd>
+<dt>Context</dt><dd>A model is often used as a grader: it marks answers against a rubric, or judges whether an agent&#x27;s output is good enough.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Getting the same result every time doesn&#x27;t make it right</li><li>A weak part can drag down a good part</li><li>Look at each item, not just the total</li><li>Test the grader the same way it runs for real</li></ul></dd>
+<dt>Limits / open question</dt><dd>The prepared answers helped me identify particular grading mistakes.</dd>
+<dt>Evidence basis</dt><dd>I tested a model grader on a small set of prepared answers.</dd>
+</dl>
+<p class="open"><a href="../field-notes/model-grader-verification.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="instruction-conflict-in-evaluation" data-theme="eval" data-lec=",5," data-text="before scoring &quot;the agent didn&#x27;t comply&quot;: can the instructions be satisfied together? a delegation test whose prompt and rule contradicted each other, and how to separate instruction conflicts, rule gaps, and tool failures before calling a result non-compliance. before scoring &#x27;did not comply&#x27;, check that the instructions can be satisfied together, and record prompt conflict separately from agent failure. @francescatai test whether the scoring requirements can be met together before scoring compliance. separate three kinds of failure in the record. the control narrowed the cause; it did not remove it.">
+<header><h3><a href="../field-notes/instruction-conflict-in-evaluation.md">Before scoring &quot;the agent didn&#x27;t comply&quot;: can the instructions be satisfied together?</a></h3>
+<div class="meta"><span class="who">@Francescatai</span><span class="src">Personal experiment / measured</span><span class="lec">L5</span></div></header>
+<p class="take">Before scoring &#x27;did not comply&#x27;, check that the instructions can be satisfied together, and record prompt conflict separately from agent failure.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a delegation test whose prompt and rule contradicted each other, and how to separate instruction conflicts, rule gaps, and tool failures before calling a result non-compliance.</dd>
+<dt>Context</dt><dd>I maintain a set of workflow skills for a coding agent.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Test whether the scoring requirements can be met together before scoring compliance.</li><li>Separate three kinds of failure in the record.</li><li>The control narrowed the cause; it did not remove it.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Cells are 5 runs each, on synthetic repositories, one model family, with rule-based scoring and no pass threshold fixed in advance.</dd>
+<dt>Evidence basis</dt><dd>Two rounds of an automated check on one delegation rule: 30 runs (3 test cases × 2 skill versions × 5 runs) and a 15-run follow-up with one sentence of the test prompt changed (3 cases × 5 runs).</dd>
+</dl>
+<p class="open"><a href="../field-notes/instruction-conflict-in-evaluation.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="code-review-rules-planted-defects" data-theme="eval" data-lec=",6," data-text="testing code-review rules with planted defects a fixture with known answers to check whether new review rules route pre-existing problems and stop repeat findings, and how a required read-scope line in the report compared with the same rule as a workflow step. planted defects with known answers test new review rules. a fixture every version passes cannot show a recall gain; a required report field beat a workflow step. @lu791019 a fixture that every version passes cannot show a recall gain. a required report field did better than a workflow step. rule changes have a scope in time. the repository file and the global rule did different jobs.">
+<header><h3><a href="../field-notes/code-review-rules-planted-defects.md">Testing code-review rules with planted defects</a></h3>
+<div class="meta"><span class="who">@lu791019</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span></div></header>
+<p class="take">Planted defects with known answers test new review rules. A fixture every version passes cannot show a recall gain; a required report field beat a workflow step.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a fixture with known answers to check whether new review rules route pre-existing problems and stop repeat findings, and how a required read-scope line in the report compared with the same rule as a workflow step.</dd>
+<dt>Context</dt><dd>Changes my coding agents make are reviewed by a separate reviewer agent under a shared rule file.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A fixture that every version passes cannot show a recall gain.</li><li>A required report field did better than a workflow step.</li><li>Rule changes have a scope in time.</li><li>The repository file and the global rule did different jobs.</li></ul></dd>
+<dt>Limits / open question</dt><dd>One fixture, one model, and one to four runs per arm: this shows the mechanisms can work here, not how large the effect is.</dd>
+<dt>Evidence basis</dt><dd>A test record dated 2026-10-26 in the contributor&#x27;s private configuration repository, and the review rule it tested.</dd>
+</dl>
+<p class="open"><a href="../field-notes/code-review-rules-planted-defects.md">Open the full note →</a> <span class="muted">(~7 min read)</span></p>
+</details></article><article class="card" id="tax-ai-feedback-driven-improvement" data-theme="eval" data-lec=",9," data-text="tax ai: turning practitioner corrections into evaluated product changes public case study of practitioner corrections, reviewed failure patterns, evaluated code changes, and the connection to meta-harness-style optimization. a public case study: adjudicate practitioner feedback before optimizing on it, keep evidence and grading roles distinct, and test beyond the triggering case. @bohr109 practical extension: what would make this loop trustworthy? adjudicate feedback before optimizing it. keep evidence and evaluation roles distinct. review grader changes separately. test beyond the triggering case.">
+<header><h3><a href="../field-notes/tax-ai-feedback-driven-improvement.md">Tax AI: turning practitioner corrections into evaluated product changes</a></h3>
+<div class="meta"><span class="who">@bohr109</span><span class="src">Public case study</span><span class="lec">L9</span></div></header>
+<p class="take">A public case study: adjudicate practitioner feedback before optimizing on it, keep evidence and grading roles distinct, and test beyond the triggering case.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>public case study of practitioner corrections, reviewed failure patterns, evaluated code changes, and the connection to Meta-Harness-style optimization.</dd>
+<dt>Context</dt><dd>How does an expert correcting an agent&#x27;s output become a useful engineering task, rather than an ambiguous instruction to make the agent better?</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Adjudicate feedback before optimizing it.</li><li>Keep evidence and evaluation roles distinct.</li><li>Review grader changes separately.</li><li>Test beyond the triggering case.</li></ul></dd>
+<dt>Limits / open question</dt><dd>How would you decide which expert edits represent genuine failures?</dd>
+<dt>Evidence basis</dt><dd>The source article&#x27;s workflow and illustrative example.</dd>
+</dl>
+<p class="open"><a href="../field-notes/tax-ai-feedback-driven-improvement.md">Open the full note →</a> <span class="muted">(~4 min read)</span></p>
+</details></article><article class="card" id="extraction-scores-and-changing-ground-truth" data-theme="eval" data-lec=",12,13," data-text="where did the reference answer come from? how do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation? extraction errors traced back to omitted labels, business filling rules or back-office data. the source of the expected value decides the fix. @ericweichun the source of the expected value changed what needed fixing: for a task limited to reading the document, an absent end date can legitimately remain missing. for future reviews, i would record the evidence or business rule beside each disputed value, along with its confirmation status.">
+<header><h3><a href="../field-notes/extraction-scores-and-changing-ground-truth.md">Where did the reference answer come from?</a></h3>
+<div class="meta"><span class="who">@ericweichun</span><span class="src">Personal experience</span><span class="lec">L12</span> <span class="lec">L13</span></div></header>
+<p class="take">Extraction errors traced back to omitted labels, business filling rules or back-office data. The source of the expected value decides the fix.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>How do omitted labels, business filling rules, and back-office data call for different repairs to an extraction evaluation?</dd>
+<dt>Context</dt><dd>I helped review a document-extraction project&#x27;s results against a customer-supplied reference table.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The source of the expected value changed what needed fixing</li><li>For a task limited to reading the document, an absent end date can legitimately remain missing.</li><li>For future reviews, I would record the evidence or business rule beside each disputed value, along with its confirmation status.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The underlying records are private.</dd>
+<dt>Evidence basis</dt><dd>My participation in sample and score review, private meeting records, and later corrections.</dd>
+</dl>
+<p class="open"><a href="../field-notes/extraction-scores-and-changing-ground-truth.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article><article class="card" id="redaction-rules-and-downstream-extraction" data-theme="eval" data-lec=",13," data-text="investigating a required address masked by a two-path pipeline how can detector outputs and rendered masks help distinguish a policy error from a mask-placement error after partial improvement? what a detector chose and what a mask actually covered need separate evidence, to tell a policy error from a mask-placement error. @ericweichun the detector&#x27;s choice and the area actually covered by a mask need separate evidence. these are synthetic diagnostic examples. for the next review, i would retain each detector&#x27;s selected text alongside the rendered masks, then check the fields required by the extraction schema.">
+<header><h3><a href="../field-notes/redaction-rules-and-downstream-extraction.md">Investigating a required address masked by a two-path pipeline</a></h3>
+<div class="meta"><span class="who">@ericweichun</span><span class="src">Personal experience</span><span class="lec">L13</span></div></header>
+<p class="take">What a detector chose and what a mask actually covered need separate evidence, to tell a policy error from a mask-placement error.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>How can detector outputs and rendered masks help distinguish a policy error from a mask-placement error after partial improvement?</dd>
+<dt>Context</dt><dd>I found required institutional addresses partly hidden in documents processed by our redaction pipeline.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The detector&#x27;s choice and the area actually covered by a mask need separate evidence.</li><li>For the next review, I would retain each detector&#x27;s selected text alongside the rendered masks, then check the fields required by the extraction schema.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The private records support observed over-redaction and partial sample-level improvement.</dd>
+<dt>Evidence basis</dt><dd>Private sample reviews and engineering discussions.</dd>
+</dl>
+<p class="open"><a href="../field-notes/redaction-rules-and-downstream-extraction.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="memory"><h2><span class="dot t-memory"></span>Memory, rules and knowledge stores <span class="count">11 notes</span></h2><p class="tdesc">What an agent writes, how it is keyed, which copy it reads later, and why written rules keep being broken.</p><div class="grid"><article class="card" id="personal-agent-os-memory" data-theme="memory" data-lec=",7," data-text="a personal agent os&#x27;s memory: what was designed and what was read a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice. memory was designed and written but not read, because an auto-load was assumed. verify the load mechanism, give progress its own store, and alert when jobs go silent. @lu791019 what i would change - make the read event-driven at the same point the design already names, and verify the mechanism against the documentation first. these are proposals from one system, not results.">
+<header><h3><a href="../field-notes/personal-agent-os-memory.md">A personal agent OS&#x27;s memory: what was designed and what was read</a></h3>
+<div class="meta"><span class="who">@lu791019</span><span class="src">Personal experiment / measured</span><span class="lec">L7</span></div></header>
+<p class="take">Memory was designed and written but not read, because an auto-load was assumed. Verify the load mechanism, give progress its own store, and alert when jobs go silent.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a consolidation pipeline, a mistaken auto-loading assumption, transcript evidence distinguishing file mentions from reads, and the per-project handoff files used in practice.</dd>
+<dt>Context</dt><dd>dex-agent-os is a personal agent system I built in February 2026: a Bash CLI (bin/agent) that wraps Python scripts, each of which calls claude --print with a system prompt and writes Markdown into a numbered folder tree (000_Inbox/ through 800_System/).</dd>
+
+<dt>Limits / open question</dt><dd>Is a standing &quot;read this before planning&quot; instruction ever a reliable retrieval trigger, or does retrieval always need to be a tool call or an injection the harness performs?</dd>
+<dt>Evidence basis</dt><dd>Repository history and a scripted scan of surviving local transcripts.</dd>
+</dl>
+<p class="open"><a href="../field-notes/personal-agent-os-memory.md">Open the full note →</a> <span class="muted">(~18 min read)</span></p>
+</details></article><article class="card" id="inferred-attribution-in-durable-memory" data-theme="memory" data-lec=",," data-text="approving a memory correction did not verify the claim what happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team? an agent accurately recorded that the user approved a change while the changed claim itself was wrong. approval is not verification. @ericweichun an agent can accurately record that i authorized a change while still being wrong about the changed claim. the incident follow-up also exposed a gap in the proposed blocking rule. the recorded replacement checked a narrower, observable structure in meeting notes: selected newly added, emphasized relationship claims that name a known party but have neither a transcript timestamp nor an inference or correction marker.">
+<header><h3><a href="../field-notes/inferred-attribution-in-durable-memory.md">Approving a memory correction did not verify the claim</a></h3>
+<div class="meta"><span class="who">@ericweichun</span><span class="src">Personal experience</span><span class="muted">none linked</span></div></header>
+<p class="take">An agent accurately recorded that the user approved a change while the changed claim itself was wrong. Approval is not verification.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>What happened when an agent changed the inferred actor from one organization to another, and the author identified a joint team?</dd>
+<dt>Context</dt><dd>I approved a batch of agent-proposed corrections to my knowledge system, then had to overturn individual corrections myself.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>An agent can accurately record that I authorized a change while still being wrong about the changed claim.</li><li>The incident follow-up also exposed a gap in the proposed blocking rule.</li><li>The recorded replacement checked a narrower, observable structure in meeting notes: selected newly added, emphasized relationship claims that name a known party but have neither a transcript timestamp nor an inference or correction marker.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The source records are private, and the table omits identifying details.</dd>
+<dt>Evidence basis</dt><dd>Private incident and correction records, current authoring rules, and inspection of the structural check.</dd>
+</dl>
+<p class="open"><a href="../field-notes/inferred-attribution-in-durable-memory.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article><article class="card" id="fail-closed-memory-critic" data-theme="memory" data-lec=",6,7," data-text="when the critic fails: gating memory writes fail-closed what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7b experiment. a critic failure is unknown, not a pass. for memory writes the costs are asymmetric, so fail closed, though that does not fix the critic (7b experiment). @lung-yu a critic failure is an unknown, not a verdict. stop the loop without approving. for memory writes, the costs are asymmetric. fail-closed does not fix the critic.">
+<header><h3><a href="../field-notes/fail-closed-memory-critic.md">When the critic fails: gating memory writes fail-closed</a></h3>
+<div class="meta"><span class="who">@Lung-Yu</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span> <span class="lec">L7</span></div></header>
+<p class="take">A critic failure is unknown, not a pass. For memory writes the costs are asymmetric, so fail closed, though that does not fix the critic (7B experiment).</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>what a failed critic call should permit, measured with fail-open and fail-closed defaults in a small 7B experiment.</dd>
+<dt>Context</dt><dd>An agent writes a result into long-term memory only after a critic approves it.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A critic failure is an unknown, not a verdict.</li><li>Stop the loop without approving.</li><li>For memory writes, the costs are asymmetric.</li><li>Fail-closed does not fix the critic.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Should a failed call reject the item, or queue it for a retry or a person, so that correct answers are delayed rather than lost?</dd>
+<dt>Evidence basis</dt><dd>A production incident from the contributor&#x27;s own agent project (personal experience, not independently verified) and a small supplementary experiment: one local 7B model (qwen2.5-coder:7b through Ollama), 48 critic calls across 16 items, with 25% of calls marked as simulated failures via a…</dd>
+</dl>
+<p class="open"><a href="../field-notes/fail-closed-memory-critic.md">Open the full note →</a> <span class="muted">(~6 min read)</span></p>
+</details></article><article class="card" id="observation-to-rule-promotion" data-theme="memory" data-lec=",7," data-text="from observation to rule: a promotion pipeline with a separate evaluation stage a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job&#x27;s inputs, and the missing retirement step. promote observations to rules through a separate evaluation stage. keep axioms out of the skill listing, generate the index from metadata, and trigger rules by path. @hangghost what i would change keep axioms out of the skill listing. generate the index from metadata. split the index into two tiers. close the loop between measurement and rules.">
+<header><h3><a href="../field-notes/observation-to-rule-promotion.md">From observation to rule: a promotion pipeline with a separate evaluation stage</a></h3>
+<div class="meta"><span class="who">@Hangghost</span><span class="src">Personal experiment / measured</span><span class="lec">L7</span></div></header>
+<p class="take">Promote observations to rules through a separate evaluation stage. Keep axioms out of the skill listing, generate the index from metadata, and trigger rules by path.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a promotion threshold, routing by memory role, rules loaded like skills, an evaluation stage kept out of the promotion job&#x27;s inputs, and the missing retirement step.</dd>
+<dt>Context</dt><dd>Exocortex is a git repository of rules, project notes, and logs for the Claude Code sessions I run.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Keep axioms out of the skill listing.</li><li>Generate the index from metadata.</li><li>Split the index into two tiers.</li><li>Close the loop between measurement and rules.</li></ul></dd>
+<dt>Limits / open question</dt><dd>When an agent reads only the index row, does it follow the principle without opening the file?</dd>
+<dt>Evidence basis</dt><dd>Repository history, a one-machine transcript scan, and human compliance review of one axiom.</dd>
+</dl>
+<p class="open"><a href="../field-notes/observation-to-rule-promotion.md">Open the full note →</a> <span class="muted">(~10 min read)</span></p>
+</details></article><article class="card" id="shared-compiled-wiki-citation-recheck" data-theme="memory" data-lec=",7," data-text="one compiled wiki shared by several agents: what happens to a page when its sources change what happens when a shared wiki&#x27;s sources change: stale pages, lexical citation checks, discarded replacements, and revision cards for automatic updates to hand-edited pages. when sources change, a passing lexical citation check does not prove the prose is still right. sharing one store does not sync the agents&#x27; contexts. @7xuanlu what a passing check does not establish. the refresh gate limits which replacements land, but it leaves a second problem: the old prose remains after its evidence changes. what a passing check does not establish. sharing one store also does not synchronize agents&#x27; working contexts.">
+<header><h3><a href="../field-notes/shared-compiled-wiki-citation-recheck.md">One compiled wiki shared by several agents: what happens to a page when its sources change</a></h3>
+<div class="meta"><span class="who">@7xuanlu</span><span class="src">Personal experience</span><span class="lec">L7</span></div></header>
+<p class="take">When sources change, a passing lexical citation check does not prove the prose is still right. Sharing one store does not sync the agents&#x27; contexts.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>what happens when a shared wiki&#x27;s sources change: stale pages, lexical citation checks, discarded replacements, and revision cards for automatic updates to hand-edited pages.</dd>
+<dt>Context</dt><dd>Wenlan is an open-source wiki that runs on my machine.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>What a passing check does not establish.</li><li>The refresh gate limits which replacements land, but it leaves a second problem: the old prose remains after its evidence changes.</li><li>Sharing one store also does not synchronize agents&#x27; working contexts.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Measure the check before trusting it more.</dd>
+<dt>Evidence basis</dt><dd>I build and use this wiki with several coding agents.</dd>
+</dl>
+<p class="open"><a href="../field-notes/shared-compiled-wiki-citation-recheck.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="correction-copies-and-lexical-search" data-theme="memory" data-lec=",," data-text="i corrected one sentence, but its copies elsewhere stayed: how many copies can a text search find? when an ai has reworded, translated, and shortened a fact across many notes, how many of those copies can a text search find? after ai rewording, copies of a fact were almost never the same sentence, so lexical search finding nothing does not mean nothing is there. @ericweichun we had assumed that copies were the same sentence repeated, and in this knowledge base they almost never were. finding nothing does not mean nothing is there. how the answer key is defined changes how good the tool looks.">
+<header><h3><a href="../field-notes/correction-copies-and-lexical-search.md">I corrected one sentence, but its copies elsewhere stayed: how many copies can a text search find?</a></h3>
+<div class="meta"><span class="who">@ericweichun</span><span class="src">Personal experience</span><span class="muted">none linked</span></div></header>
+<p class="take">After AI rewording, copies of a fact were almost never the same sentence, so lexical search finding nothing does not mean nothing is there.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>When an AI has reworded, translated, and shortened a fact across many notes, how many of those copies can a text search find?</dd>
+<dt>Context</dt><dd>My knowledge base is a set of Markdown notes that AI coding agents organize for me.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>We had assumed that copies were the same sentence repeated, and in this knowledge base they almost never were.</li><li>Finding nothing does not mean nothing is there.</li><li>How the answer key is defined changes how good the tool looks.</li></ul></dd>
+<dt>Limits / open question</dt><dd>These numbers come from my own knowledge base, one month of edits, and two languages, Chinese and English.</dd>
+<dt>Evidence basis</dt><dd>I retested the tool on one month of my publication-review edits.</dd>
+</dl>
+<p class="open"><a href="../field-notes/correction-copies-and-lexical-search.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="nearer-store-wins" data-theme="memory" data-lec=",6,7," data-text="the nearer store wins: an older memory note was read instead of a freshly verified wiki page seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded memory.md, plus a conflict between two memory stores and why an instruction already in context still lost. the agent read the nearer, older memory note over the newer wiki (32 of 50 vs 6). generic encouragement did nothing; a pointer placed where it is always loaded worked. @minanyang runs that read no vault page declined or hedged rather than answer wrongly. the nearer store was read more often. general encouragement did not help; saying when to use the vault did. reading the vault can still mean reading only the older version. put the pointer where the agent is certain to see it.">
+<header><h3><a href="../field-notes/nearer-store-wins.md">The nearer store wins: an older memory note was read instead of a freshly verified wiki page</a></h3>
+<div class="meta"><span class="who">@minanyang</span><span class="src">Personal experiment / measured</span><span class="lec">L6</span> <span class="lec">L7</span></div></header>
+<p class="take">The agent read the nearer, older memory note over the newer wiki (32 of 50 vs 6). Generic encouragement did nothing; a pointer placed where it is always loaded worked.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>seven ways to point an agent at the newest record, 50 runs each: brief wording, a pointer in the old note, and a pointer in the always-loaded MEMORY.md, plus a conflict between two memory stores and why an instruction already in context still lost.</dd>
+<dt>Context</dt><dd>A personal agent OS&#x27;s memory (#68) and From observation to rule (#76) both found that memory stored for Claude Code is not necessarily read, and both proposed fixes without measuring them.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Runs that read no vault page declined or hedged rather than answer wrongly.</li><li>The nearer store was read more often.</li><li>General encouragement did not help; saying when to use the vault did.</li><li>Reading the vault can still mean reading only the older version.</li></ul></dd>
+<dt>Limits / open question</dt><dd>1.</dd>
+<dt>Evidence basis</dt><dd>One experiment on 2026-10-28: one question, seven arms, 50 runs each (350 runs), non-interactive claude -p with claude-sonnet-5-5, Claude Code 2.1.312 and Brain 0.6.25.</dd>
+</dl>
+<p class="open"><a href="../field-notes/nearer-store-wins.md">Open the full note →</a> <span class="muted">(~12 min read)</span></p>
+</details></article><article class="card" id="job-search-dedup-key" data-theme="memory" data-lec=",7,8," data-text="what should an agent&#x27;s memory match on? a job-search agent silently dropped new postings by matching titles what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt. company plus title describes a posting but does not identify it. what memory stores at write time limits what later lookups can distinguish. @kogby company plus title describes a posting but does not identify it, so matching on it blocks every posting with the same description. what a memory stores at write time limits what any later lookup can tell apart. the later, looser layer silently overrode a decision the earlier layer had made on purpose, because the two agents that maintained them had no shared definition of &quot;same&quot; and nothing carried one agent&#x27;s change to the other.">
+<header><h3><a href="../field-notes/job-search-dedup-key.md">What should an agent&#x27;s memory match on? A job-search agent silently dropped new postings by matching titles</a></h3>
+<div class="meta"><span class="who">@kogby</span><span class="src">Personal experiment / measured</span><span class="lec">L7</span> <span class="lec">L8</span></div></header>
+<p class="take">Company plus title describes a posting but does not identify it. What memory stores at write time limits what later lookups can distinguish.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>what a deduplication key should store, how two agents maintaining halves of one identity rule drifted apart and silently blocked distinct postings, and a week of checking which rules the model followed when they lived only in the prompt.</dd>
+<dt>Context</dt><dd>To search for jobs more efficiently, without checking dozens of career sites by hand, I built a pipeline in two parts:</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Company plus title describes a posting but does not identify it, so matching on it blocks every posting with the same description.</li><li>What a memory stores at write time limits what any later lookup can tell apart.</li><li>The later, looser layer silently overrode a decision the earlier layer had made on purpose, because the two agents that maintained them had no shared definition of &quot;same&quot; and nothing carried one agent&#x27;s change to the other.</li></ul></dd>
+<dt>Limits / open question</dt><dd>These are my records from one personal pipeline over about three weeks.</dd>
+<dt>Evidence basis</dt><dd>My own job-search agent between 2026-10-18 and 2026-11-08: a scheduled agent that collects postings, plus a local console that I maintain with Claude Code.</dd>
+</dl>
+<p class="open"><a href="../field-notes/job-search-dedup-key.md">Open the full note →</a> <span class="muted">(~11 min read)</span></p>
+</details></article><article class="card" id="assistant-advice-user-commitment" data-theme="memory" data-lec=",7," data-text="the advice was grounded. the commitment was not. a reported gbrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization. source-backed assistant advice became an unsupported &#x27;user decided&#x27; memory. keep recommendation, proposal and confirmed commitment as separate stages. @guoyutw my preferred solution is not to discard every unconfirmed memory or require human approval for every memory write. instead, i would distinguish three stages: an assistant recommendation can remain useful without becoming a user decision.">
+<header><h3><a href="../field-notes/assistant-advice-user-commitment.md">The advice was grounded. The commitment was not.</a></h3>
+<div class="meta"><span class="who">@guoyutw</span><span class="src">Personal experience</span><span class="lec">L7</span></div></header>
+<p class="take">Source-backed assistant advice became an unsupported &#x27;user decided&#x27; memory. Keep recommendation, proposal and confirmed commitment as separate stages.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a reported GBrain synthesis failure where source-supported assistant advice became an unsupported user commitment, and the distinction between memory and authorization.</dd>
+<dt>Context</dt><dd>I use a long-term memory system to maintain continuity across conversations and AI agents.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>An assistant recommendation can remain useful without becoming a user decision.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The generation-level failure is model-dependent.</dd>
+<dt>Evidence basis</dt><dd>Reported reproduction on GBrain v0.60.737.0, synthetic examples, verifier source inspection, and an upstream project bot&#x27;s acknowledgment in GBrain #5425.</dd>
+</dl>
+<p class="open"><a href="../field-notes/assistant-advice-user-commitment.md">Open the full note →</a> <span class="muted">(~3 min read)</span></p>
+</details></article><article class="card" id="accumulating-and-scoping-code-review-knowledge" data-theme="memory" data-lec=",15," data-text="accumulating and scoping code review knowledge across repositories thread-triggered learn: rule capture merged to a protected branch, path-scoped stack modules with downstream explanations and false-positive lists, and the validation and drift gaps left open. capture review rules only with explicit human intent, verify ingestion, explain the reason with the rule, and scope it by repository and path. @gotraveltoworld require explicit human intent for live rule capture, but verify ingestion. explain the mechanism and its exceptions alongside the rule. scope guidelines by repository and changed path.">
+<header><h3><a href="../field-notes/accumulating-and-scoping-code-review-knowledge.md">Accumulating and scoping code review knowledge across repositories</a></h3>
+<div class="meta"><span class="who">@gotraveltoworld</span><span class="src">Personal experience</span><span class="lec">L15</span></div></header>
+<p class="take">Capture review rules only with explicit human intent, verify ingestion, explain the reason with the rule, and scope it by repository and path.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>thread-triggered learn: rule capture merged to a protected branch, path-scoped stack modules with downstream explanations and false-positive lists, and the validation and drift gaps left open.</dd>
+<dt>Context</dt><dd>Running LLM code review across multiple frontend and backend repositories exposes a gap between generic coding priors and what a specific codebase actually requires.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Require explicit human intent for live rule capture, but verify ingestion.</li><li>Explain the mechanism and its exceptions alongside the rule.</li><li>Scope guidelines by repository and changed path.</li></ul></dd>
+<dt>Limits / open question</dt><dd>No held-out validation.</dd>
+<dt>Evidence basis</dt><dd>Direct observation since July 2026 operating an always-on PR review bot with thread-triggered rule capture and a local path-scoped code review skill across multiple repositories.</dd>
+</dl>
+<p class="open"><a href="../field-notes/accumulating-and-scoping-code-review-knowledge.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="written-rules-broken-again" data-theme="memory" data-lec=",5,6,7," data-text="written rules, broken again: what a five-month incident ledger can and cannot show about where rules fail 62 of 170 logged incidents were marked as repeats of an earlier one: a rough cause tagging by two independent readers, two rules traced from text to guard to script, and how answering incidents mostly with more rule text kept the rule set growing. 62 of 170 incidents repeated an earlier one. fixes mostly changed rule text; a guard that passes on retry is just a reminder; judgment rules resist pattern-match guards. @ny04276624 1. 2. 3. 4. 5.">
+<header><h3><a href="../field-notes/written-rules-broken-again.md">Written rules, broken again: what a five-month incident ledger can and cannot show about where rules fail</a></h3>
+<div class="meta"><span class="who">@ny04276624</span><span class="src">Personal experience</span><span class="lec">L5</span> <span class="lec">L6</span> <span class="lec">L7</span></div></header>
+<p class="take">62 of 170 incidents repeated an earlier one. Fixes mostly changed rule text; a guard that passes on retry is just a reminder; judgment rules resist pattern-match guards.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>62 of 170 logged incidents were marked as repeats of an earlier one: a rough cause tagging by two independent readers, two rules traced from text to guard to script, and how answering incidents mostly with more rule text kept the rule set growing.</dd>
+<dt>Context</dt><dd>I use Claude Code for day-to-day backend work.</dd>
+
+<dt>Limits / open question</dt><dd>One person and one harness configuration.</dd>
+<dt>Evidence basis</dt><dd>Counts from the ledger&#x27;s index table (170 incident rows, July to early December 2026), produced by a small script.</dd>
+</dl>
+<p class="open"><a href="../field-notes/written-rules-broken-again.md">Open the full note →</a> <span class="muted">(~22 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="context"><h2><span class="dot t-context"></span>Retrieval and context engineering <span class="count">8 notes</span></h2><p class="tdesc">Hybrid search internals, measuring retrieval changes, and keeping the right (and only the right) material in the agent&#x27;s context.</p><div class="grid"><article class="card" id="ragflow-hybrid-retrieval" data-theme="context" data-lec=",3," data-text="ragflow: tracing hybrid retrieval keyword/vector search, weighted scoring, and retrieval testing. an implementation study of keyword plus vector weighted scoring. evaluate with a small query set of expected chunks, because test settings do not carry over to chat or agent. @bohr109 how to evaluate a change prepare a small query set with expected source chunks: an exact incident code, a paraphrase of the same incident, a question requiring information across chunks, and a question with no supported answer. the ui supports inspecting individual results and comparing configurations; the guide does not describe an automatic labeled recall or precision score for this workflow. retrieval testing settings do not automatically carry over to chat or agent settings, according to the [guide][retrieval-testing].">
+<header><h3><a href="../field-notes/ragflow-hybrid-retrieval.md">RAGFlow: tracing hybrid retrieval</a></h3>
+<div class="meta"><span class="who">@bohr109</span><span class="src">Personal experience</span><span class="lec">L3</span></div></header>
+<p class="take">An implementation study of keyword plus vector weighted scoring. Evaluate with a small query set of expected chunks, because test settings do not carry over to Chat or Agent.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>keyword/vector search, weighted scoring, and retrieval testing.</dd>
+<dt>Context</dt><dd>A knowledge base may contain exact identifiers and descriptions of the same problem in different words.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Prepare a small query set with expected source chunks: an exact incident code, a paraphrase of the same incident, a question requiring information across chunks, and a question with no supported answer.</li><li>The UI supports inspecting individual results and comparing configurations; the guide does not describe an automatic labeled recall or precision score for this workflow.</li><li>Retrieval Testing settings do not automatically carry over to Chat or Agent settings, according to the [guide][retrieval-testing].</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is a reading of one upstream snapshot and its documentation.</dd>
+<dt>Evidence basis</dt><dd>Inspection of the pinned source and retrieval-testing documentation.</dd>
+</dl>
+<p class="open"><a href="../field-notes/ragflow-hybrid-retrieval.md">Open the full note →</a> <span class="muted">(~6 min read)</span></p>
+</details></article><article class="card" id="qmd-local-hybrid-search-for-agents" data-theme="context" data-lec=",3,4," data-text="qmd: tracing a local hybrid-search pipeline up to the agent handoff which rag stages a local markdown search tool owns and what it leaves to the agent; scored chunk boundaries, the lecture&#x27;s rrf formula with list weights and a top-rank bonus, a rank blend that keeps reranking from displacing the fused first place, and where the readme and the code disagree. rrf (k=60) with list weights and a top-rank bonus. the blend fully protects the first-place result, and a cached 0.5 fallback score can silently shape later results. @wiasliaw fusion weights, the bonus, and the blend what the reranker sees cached fallback scores">
+<header><h3><a href="../field-notes/qmd-local-hybrid-search-for-agents.md">qmd: tracing a local hybrid-search pipeline up to the agent handoff</a></h3>
+<div class="meta"><span class="who">@wiasliaw</span><span class="src">Implementation study</span><span class="lec">L3</span> <span class="lec">L4</span></div></header>
+<p class="take">RRF (k=60) with list weights and a top-rank bonus. The blend fully protects the first-place result, and a cached 0.5 fallback score can silently shape later results.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>which RAG stages a local Markdown search tool owns and what it leaves to the agent; scored chunk boundaries, the lecture&#x27;s RRF formula with list weights and a top-rank bonus, a rank blend that keeps reranking from displacing the fused first place, and where the README and the code disagree.</dd>
+<dt>Context</dt><dd>qmd is a search engine for Markdown files that runs on the user&#x27;s machine.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Fusion weights, the bonus, and the blend</li><li>What the reranker sees</li><li>Cached fallback scores</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is a reading of one upstream commit.</dd>
+<dt>Evidence basis</dt><dd>Reading of qmd&#x27;s [README][readme], [docs/SYNTAX.md][syntax], and the source files src/store.ts, src/llm.ts, src/ast.ts, src/cli/qmd.ts, src/mcp/server.ts, and src/index.ts at one pinned commit.</dd>
+</dl>
+<p class="open"><a href="../field-notes/qmd-local-hybrid-search-for-agents.md">Open the full note →</a> <span class="muted">(~21 min read)</span></p>
+</details></article><article class="card" id="retrieval-changes-measured-on-logged-turns" data-theme="context" data-lec=",3,13," data-text="tuning chatbot retrieval against logged visitor turns: what moved the metric, what did not, and a gain that shrank under review how a cost-driven cut to top-k left pages found only by vector search one slot under rrf when the ranked lists did not overlap, which changes a log-derived proxy metric supported, which common ideas it rejected, and a gain that shrank after code review. cutting top-k from 5 to 3 for cost was also a retrieval change under rrf. report turns rescued and broken, not just the net rate, and know how the merge allocates slots. @danielbas a cost cut is also a retrieval change. know how the merge allocates slots before tuning k. log-derived proxies make measurement possible, but they inherit the old system&#x27;s choices. report rescued and broken turns, not just the net rate. re-measure after review changes the code.">
+<header><h3><a href="../field-notes/retrieval-changes-measured-on-logged-turns.md">Tuning chatbot retrieval against logged visitor turns: what moved the metric, what did not, and a gain that shrank under review</a></h3>
+<div class="meta"><span class="who">@danielbas</span><span class="src">Personal experiment / measured</span><span class="lec">L3</span> <span class="lec">L13</span></div></header>
+<p class="take">Cutting top-K from 5 to 3 for cost was also a retrieval change under RRF. Report turns rescued and broken, not just the net rate, and know how the merge allocates slots.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>how a cost-driven cut to top-K left pages found only by vector search one slot under RRF when the ranked lists did not overlap, which changes a log-derived proxy metric supported, which common ideas it rejected, and a gain that shrank after code review.</dd>
+<dt>Context</dt><dd>I build a chat widget that customers can embed on their websites.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A cost cut is also a retrieval change.</li><li>Know how the merge allocates slots before tuning K.</li><li>Log-derived proxies make measurement possible, but they inherit the old system&#x27;s choices.</li><li>Report rescued and broken turns, not just the net rate.</li></ul></dd>
+<dt>Limits / open question</dt><dd>No held-out set.</dd>
+<dt>Evidence basis</dt><dd>Offline replays of logged production turns against production chunks and embeddings, run during AI-assisted development.</dd>
+</dl>
+<p class="open"><a href="../field-notes/retrieval-changes-measured-on-logged-turns.md">Open the full note →</a> <span class="muted">(~11 min read)</span></p>
+</details></article><article class="card" id="course-pdfs-parsed-once-for-agents" data-theme="context" data-lec=",6," data-text="parse once, read by section: keeping course pdfs out of an agent&#x27;s context which pdf work should leave a reading agent&#x27;s context: one-time conversion, reading by section through two commands, visual markers for page renders, instructions kept in tool help and errors, and an agent-planned textbook split that the user approves. move repeatable pdf conversion out of the reading agent&#x27;s context, put instructions in the tool, and keep judgment where structure is unreliable. @chilfox move repeatable work out of the reading agent&#x27;s context put the instructions in the tool, not the skill file keep judgment in the loop where structure is unreliable">
+<header><h3><a href="../field-notes/course-pdfs-parsed-once-for-agents.md">Parse once, read by section: keeping course PDFs out of an agent&#x27;s context</a></h3>
+<div class="meta"><span class="who">@chilfox</span><span class="src">Personal experience</span><span class="lec">L6</span></div></header>
+<p class="take">Move repeatable PDF conversion out of the reading agent&#x27;s context, put instructions in the tool, and keep judgment where structure is unreliable.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>which PDF work should leave a reading agent&#x27;s context: one-time conversion, reading by section through two commands, visual markers for page renders, instructions kept in tool help and errors, and an agent-planned textbook split that the user approves.</dd>
+<dt>Context</dt><dd>I study with a coding agent and ask it about course PDFs: lecture slides and textbooks several hundred pages long.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Move repeatable work out of the reading agent&#x27;s context</li><li>Put the instructions in the tool, not the skill file</li><li>Keep judgment in the loop where structure is unreliable</li></ul></dd>
+<dt>Limits / open question</dt><dd>No comparative evaluation.</dd>
+<dt>Evidence basis</dt><dd>Observed: problems in my study sessions before I built the tool (those sessions were not kept), and my use of the tool since, including one de-identified reading session described below.</dd>
+</dl>
+<p class="open"><a href="../field-notes/course-pdfs-parsed-once-for-agents.md">Open the full note →</a> <span class="muted">(~7 min read)</span></p>
+</details></article><article class="card" id="context-read-comparison-validity" data-theme="context" data-lec=",5,6," data-text="is it cheaper to read everything at once? an invalid first comparison, then a noisy corrected one a truncated tool result that made two reading strategies incomparable, then corrected runs where grouping reads saved one round trip, while token use and reported costs varied across the tested setups. a truncated tool result made the first cost comparison invalid. check what the model was shown, and compare differences against within-arm variation. @francescatai check what the model was shown before comparing what it spent. compare the difference with the variation inside one arm. what the one-round design did reliably.">
+<header><h3><a href="../field-notes/context-read-comparison-validity.md">Is it cheaper to read everything at once? An invalid first comparison, then a noisy corrected one</a></h3>
+<div class="meta"><span class="who">@Francescatai</span><span class="src">Personal experiment / measured</span><span class="lec">L5</span> <span class="lec">L6</span></div></header>
+<p class="take">A truncated tool result made the first cost comparison invalid. Check what the model was shown, and compare differences against within-arm variation.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a truncated tool result that made two reading strategies incomparable, then corrected runs where grouping reads saved one round trip, while token use and reported costs varied across the tested setups.</dd>
+<dt>Context</dt><dd>Before a coding agent starts editing, a workflow I maintain has it read four files (the workflow&#x27;s instructions, two reference pages, and the source file to change) and then run three read-only status queries (directory listing, uncommitted changes, current revision).</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Check what the model was shown before comparing what it spent.</li><li>Compare the difference with the variation inside one arm.</li><li>What the one-round design did reliably.</li></ul></dd>
+<dt>Limits / open question</dt><dd>One task of each size (a small bug fix and a larger feature task), 1 to 3 pairs per cell, synthetic code, tools&#x27; own usage figures.</dd>
+<dt>Evidence basis</dt><dd>Saved event logs and per-call token usage from my own runs on 2026-11-01 and 2026-11-03: one offline audit of two earlier runs (no new model calls), then live runs of a corrected design on a small bug-fix task and on a larger feature task, using two different agent CLIs and, for the second CLI,…</dd>
+</dl>
+<p class="open"><a href="../field-notes/context-read-comparison-validity.md">Open the full note →</a> <span class="muted">(~12 min read)</span></p>
+</details></article><article class="card" id="code-specs-for-agent-assisted-development" data-theme="context" data-lec=",2,6," data-text="understanding a fast-growing codebase through specifications with ai assistance using code-derived specifications to understand architecture, reuse validation, and expose existing interfaces to coding agents. specifications derived from code give a person a map to read first, and narrow the agent&#x27;s search space in a fast-growing codebase. ackerman666 what i learned specifications give me a map to read first. specifications also narrow the agent&#x27;s search space.">
+<header><h3><a href="../field-notes/code-specs-for-agent-assisted-development.md">Understanding a fast-growing codebase through specifications with AI assistance</a></h3>
+<div class="meta"><span class="who">Ackerman666</span><span class="src">Personal experience</span><span class="lec">L2</span> <span class="lec">L6</span></div></header>
+<p class="take">Specifications derived from code give a person a map to read first, and narrow the agent&#x27;s search space in a fast-growing codebase.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>using code-derived specifications to understand architecture, reuse validation, and expose existing interfaces to coding agents.</dd>
+<dt>Context</dt><dd>I used to write and debug code myself.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Specifications give me a map to read first.</li><li>Specifications also narrow the agent&#x27;s search space.</li></ul></dd>
+<dt>Limits / open question</dt><dd>But agent-generated specifications are not automatically facts.</dd>
+<dt>Evidence basis</dt><dd>Two reported development experiences.</dd>
+</dl>
+<p class="open"><a href="../field-notes/code-specs-for-agent-assisted-development.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="openwrt-directory-selection" data-theme="context" data-lec=",2," data-text="choosing which directories a coding assistant reads in an openwrt-based sdk instructing a coding assistant what to read or skip in an sdk. in a large sdk, telling the assistant what to read or skip is most of the battle. root cause starts with knowing which file to look in. @owenlili what i learned finding the root cause starts with knowing which file to look in, and the assistant helped me a lot with that step.">
+<header><h3><a href="../field-notes/openwrt-directory-selection.md">Choosing which directories a coding assistant reads in an OpenWrt-based SDK</a></h3>
+<div class="meta"><span class="who">@owenlili</span><span class="src">Personal experience</span><span class="lec">L2</span></div></header>
+<p class="take">In a large SDK, telling the assistant what to read or skip is most of the battle. Root cause starts with knowing which file to look in.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>instructing a coding assistant what to read or skip in an SDK.</dd>
+<dt>Context</dt><dd>I work on firmware built from a vendor SDK based on OpenWrt.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Finding the root cause starts with knowing which file to look in, and the assistant helped me a lot with that step.</li></ul></dd>
+<dt>Limits / open question</dt><dd>But I currently use one list of what to read and what to skip for every problem.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s Copilot-assisted investigation, device logs, and verification after a fix.</dd>
+</dl>
+<p class="open"><a href="../field-notes/openwrt-directory-selection.md">Open the full note →</a> <span class="muted">(~4 min read)</span></p>
+</details></article><article class="card" id="skill-layering" data-theme="context" data-lec=",6,7," data-text="skill layering: from one workflow file to separate stages and skills separating the workflow entry point, stage documents, and reusable skills to manage growth and reduce duplicated implementation rules. split a growing workflow into an entry point, stage documents and reusable skills, so skill updates cause fewer changes and skills can be swapped per stage. ackerman666 give new stages their own files reduce changes caused by skill updates replace skills within a stage">
+<header><h3><a href="../field-notes/skill-layering.md">Skill Layering: From One Workflow File to Separate Stages and Skills</a></h3>
+<div class="meta"><span class="who">Ackerman666</span><span class="src">Personal experience</span><span class="lec">L6</span> <span class="lec">L7</span></div></header>
+<p class="take">Split a growing workflow into an entry point, stage documents and reusable skills, so skill updates cause fewer changes and skills can be swapped per stage.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>separating the workflow entry point, stage documents, and reusable skills to manage growth and reduce duplicated implementation rules.</dd>
+<dt>Context</dt><dd>I first put the main development workflow stages in one SKILL.md file.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Give new stages their own files</li><li>Reduce changes caused by skill updates</li><li>Replace skills within a stage</li></ul></dd>
+<dt>Limits / open question</dt><dd>This note focuses on file structure and maintenance responsibilities.</dd>
+<dt>Evidence basis</dt><dd>A comparison of the Markdown files before and after I split my workflow skill into layers.</dd>
+</dl>
+<p class="open"><a href="../field-notes/skill-layering.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="cost"><h2><span class="dot t-cost"></span>Cost and latency <span class="count">5 notes</span></h2><p class="tdesc">Pick the unit, report the tail, and know which clock you are measuring.</p><div class="grid"><article class="card" id="agent-built-code-cost-case-study" data-theme="cost" data-lec=",5,8,13," data-text="what does agent-built code cost? a personal case study of a multi-agent harness cost tables from 332 merged changes in a builder-plus-checkers workflow running as a claude code plugin: a $22 median with a long tail, cost by complexity band, the supervising session as the largest share, and two ways the meter misreported. median about $22 per merged change, but about 10% cost $100+ and held 42% of spend. choose the unit, quote a band, and check the cost meter itself (it once missed 77%). @samantha-yu-chen pick the unit before quoting a cost. report the median and the tail together. quote a cost with its band. a cost per change is a property of the workflow, not of the task. a cost meter is a measuring instrument and needs its own check.">
+<header><h3><a href="../field-notes/agent-built-code-cost-case-study.md">What does agent-built code cost? A personal case study of a multi-agent harness</a></h3>
+<div class="meta"><span class="who">@samantha-yu-chen</span><span class="src">Personal experiment / measured</span><span class="lec">L5</span> <span class="lec">L8</span> <span class="lec">L13</span></div></header>
+<p class="take">Median about $22 per merged change, but about 10% cost $100+ and held 42% of spend. Choose the unit, quote a band, and check the cost meter itself (it once missed 77%).</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>cost tables from 332 merged changes in a builder-plus-checkers workflow running as a Claude Code plugin: a $22 median with a long tail, cost by complexity band, the supervising session as the largest share, and two ways the meter misreported.</dd>
+<dt>Context</dt><dd>A small case study of one question: when a multi-agent system runs as a Claude Code plugin, what does one code change cost, and where does the money go?</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Pick the unit before quoting a cost.</li><li>Report the median and the tail together.</li><li>Quote a cost with its band.</li><li>A cost per change is a property of the workflow, not of the task.</li></ul></dd>
+<dt>Limits / open question</dt><dd>These are the costs of one workflow, not a general figure.</dd>
+<dt>Evidence basis</dt><dd>Cost tables that my workflow writes into each pull request description, computed from the agents&#x27; own transcripts.</dd>
+</dl>
+<p class="open"><a href="../field-notes/agent-built-code-cost-case-study.md">Open the full note →</a> <span class="muted">(~16 min read)</span></p>
+</details></article><article class="card" id="model-routing-token-spend" data-theme="cost" data-lec=",9," data-text="routing coding-agent work by model: estimated cost and token use one person&#x27;s before-and-after codex comparison: lower estimated cost per token after introducing routing, no clear reduction in tokens per session, and higher total estimated cost in october. after model routing, cost per token fell but total cost rose. choose a measure that matches the question and keep new overhead visible. @jackmamak choose a measure that matches the question. lower unit cost is not the same as lower total cost. keep new overhead visible.">
+<header><h3><a href="../field-notes/model-routing-token-spend.md">Routing coding-agent work by model: estimated cost and token use</a></h3>
+<div class="meta"><span class="who">@jackmamak</span><span class="src">Personal experiment / measured</span><span class="lec">L9</span></div></header>
+<p class="take">After model routing, cost per token fell but total cost rose. Choose a measure that matches the question and keep new overhead visible.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>one person&#x27;s before-and-after Codex comparison: lower estimated cost per token after introducing routing, no clear reduction in tokens per session, and higher total estimated cost in October.</dd>
+<dt>Context</dt><dd>I use Codex as the main execution agent for my own projects.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Choose a measure that matches the question.</li><li>Lower unit cost is not the same as lower total cost.</li><li>Keep new overhead visible.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Unmatched periods.</dd>
+<dt>Evidence basis</dt><dd>Token counts, token types (fresh input, cached input, output) and model settings for 1,945 Codex sessions (plus 756 automatic reviews), 14 Aug–11 Nov 2026, taken from the local Codex state database and session logs.</dd>
+</dl>
+<p class="open"><a href="../field-notes/model-routing-token-spend.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="sql-cost-guardrail-what-it-blocks" data-theme="cost" data-lec=",10," data-text="what a cost guardrail blocks when llm-written sql is almost always right a preregistered 810-call experiment on bigquery: when generated sql is 98.9% correct, what does a pre-execution byte and select * guardrail block, how often is the blocked query correct, and what does a cost note in the prompt change? with 98.9% correct sql, the byte guardrail worked as a cost control, not a correctness filter. a cost note in the prompt did most of the work; means and medians disagreed. @tang-hubert what this adds to the paper. on this data, the guardrail is a cost control, not a correctness filter. the cost note did most of the work, not the definitions. means and medians tell different stories. cheaper queries cost more prompt tokens.">
+<header><h3><a href="../field-notes/sql-cost-guardrail-what-it-blocks.md">What a cost guardrail blocks when LLM-written SQL is almost always right</a></h3>
+<div class="meta"><span class="who">@tang-hubert</span><span class="src">Personal experiment / measured</span><span class="lec">L10</span></div></header>
+<p class="take">With 98.9% correct SQL, the byte guardrail worked as a cost control, not a correctness filter. A cost note in the prompt did most of the work; means and medians disagreed.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a preregistered 810-call experiment on BigQuery: when generated SQL is 98.9% correct, what does a pre-execution byte and SELECT * guardrail block, how often is the blocked query correct, and what does a cost note in the prompt change?</dd>
+<dt>Context</dt><dd>The preprint reports that six LLMs wrote correct BigQuery SQL for 96.7% to 100% of its 30 questions on the public StackOverflow dataset, while the bytes each query scanned varied widely.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>On this data, the guardrail is a cost control, not a correctness filter.</li><li>The cost note did most of the work, not the definitions.</li><li>Means and medians tell different stories.</li><li>Cheaper queries cost more prompt tokens.</li></ul></dd>
+<dt>Limits / open question</dt><dd>Ceiling effect.</dd>
+<dt>Evidence basis</dt><dd>810 model calls run on 2026-11-14: two low-cost models in three arms, three prompt conditions, the 30 public questions from Deochake &amp; Mukhopadhyay (arXiv 2512.22364; questions and prompt template from Zenodo 10.5281/zenodo.18070764, CC-BY-4.0 on the record page, MIT in its README), and 3 repeats…</dd>
+</dl>
+<p class="open"><a href="../field-notes/sql-cost-guardrail-what-it-blocks.md">Open the full note →</a> <span class="muted">(~17 min read)</span></p>
+</details></article><article class="card" id="voice-agent-latency-budget" data-theme="cost" data-lec=",2,13," data-text="a voice agent&#x27;s one-second budget: which clock, and what is left after the llm is fast? two latency clocks per turn (from the vad decision and from the caller&#x27;s last word) on a self-hosted mandarin phone agent, prefix caching and thinking-off that made the llm a minor cost, a 600 ms end-silence that faster hardware could not touch, and the pass rate observed under those settings, with no thinking-on baseline to call it a cost. two clocks per turn (from the vad decision vs. from the caller&#x27;s last word). once the llm was fast, the budget moved to components the model does not own. @keepgoing-228 the requirement&#x27;s clock decides whether you have met it once the llm was fast, the budget moved to components the model does not own the quality observed with thinking off, and the comparison we did not run prompt layout became part of the latency design the second deployment changed the ratio, not the bottleneck">
+<header><h3><a href="../field-notes/voice-agent-latency-budget.md">A voice agent&#x27;s one-second budget: which clock, and what is left after the LLM is fast?</a></h3>
+<div class="meta"><span class="who">@keepgoing-228</span><span class="src">Personal experiment / measured</span><span class="lec">L2</span> <span class="lec">L13</span></div></header>
+<p class="take">Two clocks per turn (from the VAD decision vs. from the caller&#x27;s last word). Once the LLM was fast, the budget moved to components the model does not own.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>two latency clocks per turn (from the VAD decision and from the caller&#x27;s last word) on a self-hosted Mandarin phone agent, prefix caching and thinking-off that made the LLM a minor cost, a 600 ms end-silence that faster hardware could not touch, and the pass rate observed under those settings, with no thinking-on baseline to call it a cost.</dd>
+<dt>Context</dt><dd>A caller phones a business, hears a recorded greeting, and asks a question in Mandarin: opening hours, a price, whether some service is available.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The requirement&#x27;s clock decides whether you have met it</li><li>Once the LLM was fast, the budget moved to components the model does not own</li><li>The quality observed with thinking off, and the comparison we did not run</li><li>Prompt layout became part of the latency design</li></ul></dd>
+<dt>Limits / open question</dt><dd>The numbers come from one run per configuration of 30 scripted questions for one customer, driven by a synthetic client over a WebSocket on the same network.</dd>
+<dt>Evidence basis</dt><dd>A turn-based Mandarin phone agent that answers a business&#x27;s customer-service questions, which my team built at work in October and November 2026.</dd>
+</dl>
+<p class="open"><a href="../field-notes/voice-agent-latency-budget.md">Open the full note →</a> <span class="muted">(~13 min read)</span></p>
+</details></article><article class="card" id="cli-calls-inherit-user-config" data-theme="cost" data-lec=",2," data-text="an app&#x27;s claude --print calls inherited my personal claude code configuration a subprocess call to an interactive cli loaded about 74,000 tokens of user-level configuration per call; how it surfaced, the one-flag fix, and what the a/b measured. an app&#x27;s `claude --print` subprocess loaded about 74k tokens of personal config. the harness you did not choose is still a harness, and its cost was invisible where you looked. @lu791019 the harness i did not choose was still a harness. the cost was invisible in the place i was looking. a one-line fix, but a measured one. the same path exists elsewhere.">
+<header><h3><a href="../field-notes/cli-calls-inherit-user-config.md">An app&#x27;s claude --print calls inherited my personal Claude Code configuration</a></h3>
+<div class="meta"><span class="who">@lu791019</span><span class="src">Personal experiment / measured</span><span class="lec">L2</span></div></header>
+<p class="take">An app&#x27;s `claude --print` subprocess loaded about 74k tokens of personal config. The harness you did not choose is still a harness, and its cost was invisible where you looked.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a subprocess call to an interactive CLI loaded about 74,000 tokens of user-level configuration per call; how it surfaced, the one-flag fix, and what the A/B measured.</dd>
+<dt>Context</dt><dd>A web app I build and run generates text with a language model: it turns a user&#x27;s spoken or typed notes into a short article and a few social-media variants, picks quotes, and translates transcripts.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The harness I did not choose was still a harness.</li><li>The cost was invisible in the place I was looking.</li><li>A one-line fix, but a measured one.</li><li>The same path exists elsewhere.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The A/B is one day, 10 runs, one app, on the development machine, and its record is local; the table above reports the summary from the handoff file, not per-prompt data.</dd>
+<dt>Evidence basis</dt><dd>The app&#x27;s source and commit history (private repository), a transcript count on the development machine on 2026-10-17, and a frozen-prompt A/B run the same day whose summary is recorded in the project&#x27;s handoff file.</dd>
+</dl>
+<p class="open"><a href="../field-notes/cli-calls-inherit-user-config.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="safety"><h2><span class="dot t-safety"></span>Permissions, guardrails and approval <span class="count">6 notes</span></h2><p class="tdesc">An instruction asks the agent to behave. A hook, a narrower credential or a queue does not depend on it.</p><div class="grid"><article class="card" id="least-privilege-for-a-coding-agent" data-theme="safety" data-lec=",4,6," data-text="least privilege for a coding agent that runs as me: where instructions, harness checks, and narrower credentials held when a coding agent holds its user&#x27;s full identity, which limits hold without relying on the agent? three incidents compared across instructions, harness permission checks, and narrower credentials. instruction vs. harness check vs. narrower credential: only removing the credential held regardless of how a command was written. asking for care is still an instruction. @gotraveltoworld what held and what did not what i take from it the trade-off">
+<header><h3><a href="../field-notes/least-privilege-for-a-coding-agent.md">Least privilege for a coding agent that runs as me: where instructions, harness checks, and narrower credentials held</a></h3>
+<div class="meta"><span class="who">@gotraveltoworld</span><span class="src">Personal experience</span><span class="lec">L4</span> <span class="lec">L6</span></div></header>
+<p class="take">Instruction vs. harness check vs. narrower credential: only removing the credential held regardless of how a command was written. Asking for care is still an instruction.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>when a coding agent holds its user&#x27;s full identity, which limits hold without relying on the agent? Three incidents compared across instructions, harness permission checks, and narrower credentials.</dd>
+<dt>Context</dt><dd>I use a coding agent every day for backend work: writing and running tests, investigating production issues, querying databases, and drafting comments and documents.</dd>
+
+<dt>Limits / open question</dt><dd>These are three incidents from one person&#x27;s setup over recent months.</dd>
+<dt>Evidence basis</dt><dd>The contributor&#x27;s own daily use of a coding agent (Claude Code): the agent&#x27;s memory files, session records, and the test, configuration, and permission changes made after each incident.</dd>
+</dl>
+<p class="open"><a href="../field-notes/least-privilege-for-a-coding-agent.md">Open the full note →</a> <span class="muted">(~11 min read)</span></p>
+</details></article><article class="card" id="hooks-as-guardrails-skills-as-advice" data-theme="safety" data-lec=",6," data-text="hooks as guardrails, skills as advice: deciding where a rule lives host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user. skill failures are silent and triggered by routing text; hooks enforce what code can detect. block, ask and inform are different strengths. @ishoplus skill failures are silent. a skill&#x27;s trigger lives in its routing text. a hook can enforce part of a rule and hand the rest back. hooks can only enforce what code can detect. block, ask, and inform are different strengths.">
+<header><h3><a href="../field-notes/hooks-as-guardrails-skills-as-advice.md">Hooks as guardrails, skills as advice: deciding where a rule lives</a></h3>
+<div class="meta"><span class="who">@ishoplus</span><span class="src">Personal experience</span><span class="lec">L6</span></div></header>
+<p class="take">Skill failures are silent and triggered by routing text; hooks enforce what code can detect. Block, ask and inform are different strengths.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>host-run hooks versus model-selected skills in a coding-agent plugin for non-programmers: block, ask, and inform strengths, a skill that silently failed to load, and a host that could not ask the user.</dd>
+<dt>Context</dt><dd>vibe-guard is a plugin for people with no programming background who build software by talking to Claude Code or Codex.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Skill failures are silent.</li><li>A skill&#x27;s trigger lives in its routing text.</li><li>A hook can enforce part of a rule and hand the rest back.</li><li>Hooks can only enforce what code can detect.</li></ul></dd>
+<dt>Limits / open question</dt><dd>No human novice has used the plugin.</dd>
+<dt>Evidence basis</dt><dd>The plugin&#x27;s hook and skill source files, its unit tests, a recorded simulated run on 2026-09-21 (Claude Code claude -p, Sonnet, one scripted &quot;novice&quot; user, eleven stages), and end-to-end hook checks on Claude Code and Codex 0.155.1 on 2026-10-10.</dd>
+</dl>
+<p class="open"><a href="../field-notes/hooks-as-guardrails-skills-as-advice.md">Open the full note →</a> <span class="muted">(~13 min read)</span></p>
+</details></article><article class="card" id="queue-the-risky-step-not-the-run" data-theme="safety" data-lec=",17,19," data-text="queue the risky step, not the run: what a coding agent does with risky steps while its user is away when nobody is there to approve a risky step, what waits and what keeps running? a coding-agent plugin that queues only the steps others see, 44 logged decisions from 13 tasks, and the faults in its own autonomy setting. hold only the risky step so safe steps keep running. who-answers is itself a risky setting, and setting names should say who decides. @21-breakincode these are proposals from the setup of one person. 1.">
+<header><h3><a href="../field-notes/queue-the-risky-step-not-the-run.md">Queue the risky step, not the run: what a coding agent does with risky steps while its user is away</a></h3>
+<div class="meta"><span class="who">@21-BreakinCode</span><span class="src">Personal experience</span><span class="lec">L17</span> <span class="lec">L19</span></div></header>
+<p class="take">Hold only the risky step so safe steps keep running. Who-answers is itself a risky setting, and setting names should say who decides.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>when nobody is there to approve a risky step, what waits and what keeps running? A coding-agent plugin that queues only the steps others see, 44 logged decisions from 13 tasks, and the faults in its own autonomy setting.</dd>
+<dt>Context</dt><dd>I run a coding agent (Claude Code) on long tasks while I am away from the keyboard.</dd>
+
+<dt>Limits / open question</dt><dd>One person, one plugin, 13 tasks over four days.</dd>
+<dt>Evidence basis</dt><dd>The design log of the plugin, the output of one short test, and the decision logs of 13 tasks.</dd>
+</dl>
+<p class="open"><a href="../field-notes/queue-the-risky-step-not-the-run.md">Open the full note →</a> <span class="muted">(~12 min read)</span></p>
+</details></article><article class="card" id="approval-ownership-in-agent-hierarchies" data-theme="safety" data-lec=",8," data-text="each layer signs only as itself: deciding who owns which approval in a hierarchy of agent sessions when a supervising agent session passes down &quot;the requester approved this&quot;, who may record that approval and in whose name, and a table of which approvals each layer owns. relayed approvals were fixed by ownership, not escalation. each layer signs only as itself, unless the person granted it that authority. @samantha-yu-chen in this project, the fix for relayed approvals was ownership, not escalation. an agent can approve, in its own name, when the person has granted that. trade-off: speed for the low-risk part, one interruption for the rest.">
+<header><h3><a href="../field-notes/approval-ownership-in-agent-hierarchies.md">Each layer signs only as itself: deciding who owns which approval in a hierarchy of agent sessions</a></h3>
+<div class="meta"><span class="who">@samantha-yu-chen</span><span class="src">Personal experience</span><span class="lec">L8</span></div></header>
+<p class="take">Relayed approvals were fixed by ownership, not escalation. Each layer signs only as itself, unless the person granted it that authority.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>when a supervising agent session passes down &quot;the requester approved this&quot;, who may record that approval and in whose name, and a table of which approvals each layer owns.</dd>
+<dt>Context</dt><dd>When one person works through layers of agents, tasks travel down the layers easily.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>In this project, the fix for relayed approvals was ownership, not escalation.</li><li>An agent can approve, in its own name, when the person has granted that.</li><li>Trade-off: speed for the low-risk part, one interruption for the rest.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The case covers three refusals and three accepted tickets in one project, on one host.</dd>
+<dt>Evidence basis</dt><dd>My own account of an approval rule I set in one project and the behavior that led to it.</dd>
+</dl>
+<p class="open"><a href="../field-notes/approval-ownership-in-agent-hierarchies.md">Open the full note →</a> <span class="muted">(~8 min read)</span></p>
+</details></article><article class="card" id="always-on-team-approval-wait" data-theme="safety" data-lec=",8,17,19," data-text="when an always-on agent team waits for approval: whether the orchestrator or a sub-agent is stuck makes a big difference a permission prompt, raised because the command check could not parse a shell command, held the orchestrator for about five and a half hours, while a sub-agent&#x27;s prompt delayed only its own workflow, as the orchestrator stayed responsive and no script notice happened to be due; the shlex root cause and a checklist for your own setup. when the orchestrator itself waits on a permission prompt, the whole session and the other roles stall (about 5.5 hours). where the wait sits decides the cost. @zack-liao when an always-on agent itself stops to wait for approval, what waits is not just that one approval request but the whole session, and possibly even the other roles that communicate through the director. if you also run always-on agents, check these five things">
+<header><h3><a href="../field-notes/always-on-team-approval-wait.md">When an always-on agent team waits for approval: whether the orchestrator or a sub-agent is stuck makes a big difference</a></h3>
+<div class="meta"><span class="who">@zack-liao</span><span class="src">Personal experience</span><span class="lec">L8</span> <span class="lec">L17</span> <span class="lec">L19</span></div></header>
+<p class="take">When the orchestrator itself waits on a permission prompt, the whole session and the other roles stall (about 5.5 hours). Where the wait sits decides the cost.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a permission prompt, raised because the command check could not parse a shell command, held the orchestrator for about five and a half hours, while a sub-agent&#x27;s prompt delayed only its own workflow, as the orchestrator stayed responsive and no script notice happened to be due; the shlex root cause and a checklist for your own setup.</dd>
+<dt>Context</dt><dd>When an agent stops to wait for approval, who is stuck makes a big difference.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>When an always-on agent itself stops to wait for approval, what waits is not just that one approval request but the whole session, and possibly even the other roles that communicate through the director.</li><li>If you also run always-on agents, check these five things</li></ul></dd>
+<dt>Limits / open question</dt><dd>Scope: two incidents in one team, under one set of team-management scripts.</dd>
+<dt>Evidence basis</dt><dd>From an agent team I run for a work project.</dd>
+</dl>
+<p class="open"><a href="../field-notes/always-on-team-approval-wait.md">Open the full note →</a> <span class="muted">(~20 min read)</span></p>
+</details></article><article class="card" id="worktree-test-database-isolation" data-theme="safety" data-lec=",8," data-text="worktrees isolated the code, but not the test database a shared database rebuild invalidated another coding agent&#x27;s test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification. separate .env files did not give separate databases. the isolation unit should match the collaboration unit, and a test baseline needs an identifiable environment. @minanyang separate configuration files do not establish separate environments. the isolation unit needs to match the collaboration unit. a test baseline needs an identifiable environment.">
+<header><h3><a href="../field-notes/worktree-test-database-isolation.md">Worktrees isolated the code, but not the test database</a></h3>
+<div class="meta"><span class="who">@minanyang</span><span class="src">Personal experience</span><span class="lec">L8</span></div></header>
+<p class="take">Separate .env files did not give separate databases. The isolation unit should match the collaboration unit, and a test baseline needs an identifiable environment.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a shared database rebuild invalidated another coding agent&#x27;s test baseline; task-scoped databases, migration inputs, cleanup ownership, and the limits of the verification.</dd>
+<dt>Context</dt><dd>I use coding agents to develop an application spread across several repositories.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Separate configuration files do not establish separate environments.</li><li>The isolation unit needs to match the collaboration unit.</li><li>A test baseline needs an identifiable environment.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is an incident and implementation record from one system.</dd>
+<dt>Evidence basis</dt><dd>A cross-workspace database interference incident on 2026-09-10, and implementation and verification records dated 2026-09-11.</dd>
+</dl>
+<p class="open"><a href="../field-notes/worktree-test-database-isolation.md">Open the full note →</a> <span class="muted">(~4 min read)</span></p>
+</details></article></div></section><section class="theme" data-t="humans"><h2><span class="dot t-humans"></span>Humans steering agents and team handoffs <span class="count">6 notes</span></h2><p class="tdesc">Agreeing on the problem, catching drift before delivery, and deciding what crosses from one person&#x27;s agent to another&#x27;s.</p><div class="grid"><article class="card" id="first-principles-document-against-drift" data-theme="humans" data-lec=",1,6,8,10," data-text="agree on the problem before the agent builds: a first-principles document against drift how can a person keep an agent-built proof of concept from drifting into a different product, and who decides what is a must? drift comes from many small reasonable steps. a written problem statement, with what is out of scope, outlives the conversation, but only if it is loaded. @samantha-yu-chen a working result is not the same as the right result. drift comes from many small reasonable steps, not one bad one. the first answer to &quot;what&#x27;s the core problem?&quot; is often the current solution, restated. a written goal outlives the conversation, but only helps when it is loaded. &quot;not in scope&quot; is as useful as &quot;in scope.&quot;">
+<header><h3><a href="../field-notes/first-principles-document-against-drift.md">Agree on the problem before the agent builds: a first-principles document against drift</a></h3>
+<div class="meta"><span class="who">@samantha-yu-chen</span><span class="src">Personal experience</span><span class="lec">L1</span> <span class="lec">L6</span> <span class="lec">L8</span> <span class="lec">L10</span></div></header>
+<p class="take">Drift comes from many small reasonable steps. A written problem statement, with what is out of scope, outlives the conversation, but only if it is loaded.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>How can a person keep an agent-built proof of concept from drifting into a different product, and who decides what is a MUST?</dd>
+<dt>Context</dt><dd>The product was an early-stage startup project.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>A working result is not the same as the right result.</li><li>Drift comes from many small reasonable steps, not one bad one.</li><li>The first answer to &quot;what&#x27;s the core problem?&quot; is often the current solution, restated.</li><li>A written goal outlives the conversation, but only helps when it is loaded.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The document example is illustrative.</dd>
+<dt>Evidence basis</dt><dd>My own account of one project: how the POC drifted, the working habit I use to keep it on track, and where that habit fits in my build workflow (standing instructions, build prompts, and a checker).</dd>
+</dl>
+<p class="open"><a href="../field-notes/first-principles-document-against-drift.md">Open the full note →</a> <span class="muted">(~9 min read)</span></p>
+</details></article><article class="card" id="human-steering-during-agent-execution" data-theme="humans" data-lec=",1,17," data-text="human steering before delivery: catching intent drift how user-facing progress messages exposed experimental restrictions becoming product scope, what changed after the user intervened, and how timely steering might be evaluated without continuous supervision. progress messages revealed experimental restrictions turning into product scope. steering means correcting a mismatch before delivery, so watch consequential decisions. @guoyutw human steering is different from final-output evaluation observe consequential decisions, not every operation">
+<header><h3><a href="../field-notes/human-steering-during-agent-execution.md">Human steering before delivery: catching intent drift</a></h3>
+<div class="meta"><span class="who">@guoyutw</span><span class="src">Personal experience</span><span class="lec">L1</span> <span class="lec">L17</span></div></header>
+<p class="take">Progress messages revealed experimental restrictions turning into product scope. Steering means correcting a mismatch before delivery, so watch consequential decisions.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>how user-facing progress messages exposed experimental restrictions becoming product scope, what changed after the user intervened, and how timely steering might be evaluated without continuous supervision.</dd>
+<dt>Context</dt><dd>I regularly use AI agents to operate browsers, retrieve historical knowledge, coordinate other agents, and perform software development tasks.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Human steering is different from final-output evaluation</li><li>Observe consequential decisions, not every operation</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one observed interaction, not a controlled experiment.</dd>
+<dt>Evidence basis</dt><dd>A December 7, 2026 interaction with ChatGPT during the development of a faster agent execution workflow.</dd>
+</dl>
+<p class="open"><a href="../field-notes/human-steering-during-agent-execution.md">Open the full note →</a> <span class="muted">(~5 min read)</span></p>
+</details></article><article class="card" id="visual-contracts-for-a-two-person-agent-build" data-theme="humans" data-lec=",8,10," data-text="from screenshot specs to a uat bottleneck in a two-person team how a business user and an engineer use a visual contract and a one-shot handoff to build journeys quickly, and what changed when user acceptance testing became the bottleneck. screenshot specs and one-shot handoffs moved the bottleneck to uat (31 issues, 24 on day one). decide ownership, the unit of handoff, and what &#x27;ready&#x27; means. @samantha-yu-chen questions to ask before trying this in your team who owns the artifacts and the outcome? what is the unit of handoff? what does &quot;ready to build&quot; mean? how will people know where the work is?">
+<header><h3><a href="../field-notes/visual-contracts-for-a-two-person-agent-build.md">From screenshot specs to a UAT bottleneck in a two-person team</a></h3>
+<div class="meta"><span class="who">@samantha-yu-chen</span><span class="src">Personal experience</span><span class="lec">L8</span> <span class="lec">L10</span></div></header>
+<p class="take">Screenshot specs and one-shot handoffs moved the bottleneck to UAT (31 issues, 24 on day one). Decide ownership, the unit of handoff, and what &#x27;ready&#x27; means.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>how a business user and an engineer use a visual contract and a one-shot handoff to build journeys quickly, and what changed when user acceptance testing became the bottleneck.</dd>
+<dt>Context</dt><dd>There are two of us building a new product.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Who owns the artifacts and the outcome?</li><li>What is the unit of handoff?</li><li>What does &quot;ready to build&quot; mean?</li><li>How will people know where the work is?</li></ul></dd>
+<dt>Limits / open question</dt><dd>The one-month MVP is a project milestone.</dd>
+<dt>Evidence basis</dt><dd>My account of reaching an MVP in one month with a coding-agent harness and what happened as we shipped more.</dd>
+</dl>
+<p class="open"><a href="../field-notes/visual-contracts-for-a-two-person-agent-build.md">Open the full note →</a> <span class="muted">(~14 min read)</span></p>
+</details></article><article class="card" id="artifact-handoffs-between-human-roles" data-theme="humans" data-lec=",8," data-text="what crosses the role boundary when each person brings their own agent? artifacts and handoff records across a software development lifecycle when the roles in a development team are different people, each with their own agent, what passes between them: the conversation, or typed documents with a handoff record; what the tool checks (that documents exist and their status fields), and what it leaves to people (content, and who approved). when each role brings its own agent, decide on purpose what crosses, ask what &#x27;approved&#x27; proves, and separate what code enforces from what agents are told. @max9159 decide what crosses, on purpose. ask what &quot;approved&quot; actually proves. separate what code enforces from what an agent is told to do. a handoff isn&#x27;t free, so pick your boundaries.">
+<header><h3><a href="../field-notes/artifact-handoffs-between-human-roles.md">What crosses the role boundary when each person brings their own agent? Artifacts and handoff records across a software development lifecycle</a></h3>
+<div class="meta"><span class="who">@max9159</span><span class="src">Personal experience</span><span class="lec">L8</span></div></header>
+<p class="take">When each role brings its own agent, decide on purpose what crosses, ask what &#x27;approved&#x27; proves, and separate what code enforces from what agents are told.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>when the roles in a development team are different people, each with their own agent, what passes between them: the conversation, or typed documents with a handoff record; what the tool checks (that documents exist and their status fields), and what it leaves to people (content, and who approved).</dd>
+<dt>Context</dt><dd>In our team a requirement goes BA, then SA, then DEV, then QA.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>Decide what crosses, on purpose.</li><li>Ask what &quot;approved&quot; actually proves.</li><li>Separate what code enforces from what an agent is told to do.</li><li>A handoff isn&#x27;t free, so pick your boundaries.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one team&#x27;s experience with one tool, over no more than five tasks.</dd>
+<dt>Evidence basis</dt><dd>My firsthand account of using Agent Context Store (ACS), a tool I wrote, on multi-person development work inside a company.</dd>
+</dl>
+<p class="open"><a href="../field-notes/artifact-handoffs-between-human-roles.md">Open the full note →</a> <span class="muted">(~9 min read)</span></p>
+</details></article><article class="card" id="user-story-and-engineering-change-boundaries" data-theme="humans" data-lec=",1,5," data-text="when user-story boundaries do not match engineering change boundaries what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule. before an assistant proposes changes, give it the shared rules and dependencies a reviewer would need. a person confirms the boundary when the acceptance text is silent. @kevinyay945 the context i would want in front of the tool, before it proposes reviewable changes, is the context a reviewer needs in order to see the shared outcome: - which calculation or business rules are used by more than one visible area
+- which screens read or display the same status
+- which parts of the implementation have to move together when that rule changes a person still has to confirm the boundary when the acceptance text does not settle it.">
+<header><h3><a href="../field-notes/user-story-and-engineering-change-boundaries.md">When User-Story Boundaries Do Not Match Engineering Change Boundaries</a></h3>
+<div class="meta"><span class="who">@kevinyay945</span><span class="src">Personal experience</span><span class="lec">L1</span> <span class="lec">L5</span></div></header>
+<p class="take">Before an assistant proposes changes, give it the shared rules and dependencies a reviewer would need. A person confirms the boundary when the acceptance text is silent.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>what shared business-rule and implementation-dependency context an assistant should receive, and which ticket or pull-request boundaries a person should confirm, when visible acceptance areas share one rule.</dd>
+<dt>Context</dt><dd>A product manager asked for payroll-related tax-reporting status to stay synchronized across a system I work on.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>The context I would want in front of the tool, before it proposes reviewable changes, is the context a reviewer needs in order to see the shared outcome</li><li>A person still has to confirm the boundary when the acceptance text does not settle it.</li></ul></dd>
+<dt>Limits / open question</dt><dd>This is one retrospective account from a user of the tool.</dd>
+<dt>Evidence basis</dt><dd>A retrospective account of one story.</dd>
+</dl>
+<p class="open"><a href="../field-notes/user-story-and-engineering-change-boundaries.md">Open the full note →</a> <span class="muted">(~6 min read)</span></p>
+</details></article><article class="card" id="principle-driven-change" data-theme="humans" data-lec=",6,18," data-text="working with an agent: define principles before design and verification a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill. approve written principles before design, then derive verification targets from them. the author kept understanding the system, and design decisions improved. ackerman666 what changed i retained my understanding of the system. design decisions improved. verification had a clearer purpose. costs and uses">
+<header><h3><a href="../field-notes/principle-driven-change.md">Working with an Agent: Define Principles Before Design and Verification</a></h3>
+<div class="meta"><span class="who">Ackerman666</span><span class="src">Personal experience</span><span class="lec">L6</span> <span class="lec">L18</span></div></header>
+<p class="take">Approve written principles before design, then derive verification targets from them. The author kept understanding the system, and design decisions improved.</p>
+<details><summary>More: context, lessons, limits</summary>
+<dl>
+<dt>What it's about</dt><dd>a decision-module case: approve written principles before design, derive verification targets from them, and record the process in a skill.</dd>
+<dt>Context</dt><dd>When I worked with an agent on design changes, its proposals often followed the existing code structure.</dd>
+<dt>Lessons in the author's words</dt><dd><ul><li>I retained my understanding of the system.</li><li>Design decisions improved.</li><li>Verification had a clearer purpose.</li></ul></dd>
+<dt>Limits / open question</dt><dd>The principles can be wrong.</dd>
+<dt>Evidence basis</dt><dd>My experience simplifying a decision module with an agent, and the workflow I recorded in the principle-driven-change skill.</dd>
+</dl>
+<p class="open"><a href="../field-notes/principle-driven-change.md">Open the full note →</a> <span class="muted">(~7 min read)</span></p>
+</details></article></div></section>
+
+<h2 id="lectures">Which lectures the field notes apply to</h2>
+<p class="tdesc">Number of notes that link to each lecture guide. Click a bar to filter the cards to that lecture. Use this when you study a lecture: read 1–2 notes from its bar as practice cases.</p>
+<table><tr><td><a href="../lectures/01-introduction-to-agentic-systems.md">L1</a></td><td>Introduction to agentic systems</td><td class="barc"><button class="lb" data-l="1" title="Show these notes"><span class="bar" style="width:47%"></span><span class="n">9</span></button></td></tr><tr><td><a href="../lectures/02-llms-for-builders.md">L2</a></td><td>LLMs for Builders</td><td class="barc"><button class="lb" data-l="2" title="Show these notes"><span class="bar" style="width:42%"></span><span class="n">8</span></button></td></tr><tr><td><a href="../lectures/03-rag-and-agents.md">L3</a></td><td>RAG + Agents</td><td class="barc"><button class="lb" data-l="3" title="Show these notes"><span class="bar" style="width:21%"></span><span class="n">4</span></button></td></tr><tr><td><a href="../lectures/04-tool-use.md">L4</a></td><td>Tool Use</td><td class="barc"><button class="lb" data-l="4" title="Show these notes"><span class="bar" style="width:47%"></span><span class="n">9</span></button></td></tr><tr><td><a href="../lectures/05-frameworks-and-orchestration.md">L5</a></td><td>Frameworks and Orchestration</td><td class="barc"><button class="lb" data-l="5" title="Show these notes"><span class="bar" style="width:74%"></span><span class="n">14</span></button></td></tr><tr><td><a href="../lectures/06-agent-design-patterns-and-scaffolds.md">L6</a></td><td>Agent Design Patterns and Scaffolds</td><td class="barc"><button class="lb" data-l="6" title="Show these notes"><span class="bar" style="width:100%"></span><span class="n">19</span></button></td></tr><tr><td><a href="../lectures/07-agent-memory-architectures.md">L7</a></td><td>Agent Memory Architectures</td><td class="barc"><button class="lb" data-l="7" title="Show these notes"><span class="bar" style="width:47%"></span><span class="n">9</span></button></td></tr><tr><td><a href="../lectures/08-multi-agent-systems.md">L8</a></td><td>Multi-Agent Systems</td><td class="barc"><button class="lb" data-l="8" title="Show these notes"><span class="bar" style="width:47%"></span><span class="n">9</span></button></td></tr><tr><td><a href="../lectures/09-optimization.md">L9</a></td><td>Optimization</td><td class="barc"><button class="lb" data-l="9" title="Show these notes"><span class="bar" style="width:16%"></span><span class="n">3</span></button></td></tr><tr><td><a href="../lectures/10-evaluating-agents-terminal-bench-and-harbor.md">L10</a></td><td>Evaluating Agents with Terminal-Bench and Harbor</td><td class="barc"><button class="lb" data-l="10" title="Show these notes"><span class="bar" style="width:32%"></span><span class="n">6</span></button></td></tr><tr><td><a href="../lectures/11-what-data-do-agents-need.md">L11</a></td><td>What Data Do Agents Need?</td><td class="barc"><button class="lb" data-l="11" title="Show these notes"><span class="bar" style="width:4%"></span><span class="n">0</span></button></td></tr><tr><td><a href="../lectures/12-data-selection-and-quality.md">L12</a></td><td>Data Selection &amp; Quality</td><td class="barc"><button class="lb" data-l="12" title="Show these notes"><span class="bar" style="width:16%"></span><span class="n">3</span></button></td></tr><tr><td><a href="../lectures/13-evaluation-fundamentals-and-benchmark-design.md">L13</a></td><td>Evaluation Fundamentals &amp; Benchmark Design</td><td class="barc"><button class="lb" data-l="13" title="Show these notes"><span class="bar" style="width:26%"></span><span class="n">5</span></button></td></tr><tr><td><a href="../lectures/15-llm-as-judge-and-evaluation-infrastructure.md">L15</a></td><td>LLM-as-Judge &amp; Evaluation Infrastructure</td><td class="barc"><button class="lb" data-l="15" title="Show these notes"><span class="bar" style="width:32%"></span><span class="n">6</span></button></td></tr><tr><td><a href="../lectures/17-safety-and-risks.md">L17</a></td><td>Safety and Risks</td><td class="barc"><button class="lb" data-l="17" title="Show these notes"><span class="bar" style="width:21%"></span><span class="n">4</span></button></td></tr><tr><td><a href="../lectures/18-coding-and-software-agents.md">L18</a></td><td>Coding &amp; Software Agents</td><td class="barc"><button class="lb" data-l="18" title="Show these notes"><span class="bar" style="width:5%"></span><span class="n">1</span></button></td></tr><tr><td><a href="../lectures/19-proactive-agents.md">L19</a></td><td>Proactive Agents</td><td class="barc"><button class="lb" data-l="19" title="Show these notes"><span class="bar" style="width:11%"></span><span class="n">2</span></button></td></tr></table>
+
+<footer>Generated from <code>field-notes/*.md</code> and the field-notes section of <code>INDEX.md</code> in this repository (CC BY 4.0, by the contributors named on each card). The themes, patterns and one-line takeaways are a study aid written for this summary. They are not part of the wiki and not claims by the course.</footer>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.card')],secs=[...document.querySelectorAll('section.theme')];
+let theme='all';
+const q=document.getElementById('q'),lec=document.getElementById('lec'),shown=document.getElementById('shown');
+function apply(){
+  const s=q.value.trim().toLowerCase(),l=lec.value;let n=0;
+  cards.forEach(c=>{const ok=(theme==='all'||c.dataset.theme===theme)&&(!s||c.dataset.text.includes(s))&&(!l||c.dataset.lec.includes(','+l+','));c.classList.toggle('hidden',!ok);if(ok)n++;});
+  secs.forEach(x=>x.classList.toggle('hidden',!x.querySelector('.card:not(.hidden)')));
+  shown.textContent=n+' of '+cards.length+' notes';
+}
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));b.classList.add('on');theme=b.dataset.t;apply();});
+q.oninput=apply;lec.onchange=apply;
+document.querySelectorAll('.lb').forEach(b=>b.onclick=()=>{lec.value=b.dataset.l;q.value='';theme='all';document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.t==='all'));apply();document.querySelector('.bar-wrap').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();q.value='';lec.value='';theme='all';document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x.dataset.t==='all'));apply();const c=document.getElementById(a.dataset.jump);c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');c.querySelector('details').open=true;setTimeout(()=>c.classList.remove('flash'),1800);});
+apply();
+</script>
+</body>
+</html>
